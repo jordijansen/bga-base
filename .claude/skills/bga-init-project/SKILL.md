@@ -38,7 +38,7 @@ Don't change `jj-` (shared engine prefix), the `Bga\GameFramework` names or `.cl
 
 ## 4. Rules and docs
 
-- If the rulebook is in the project (PDF / images), extract it to `misc/rulebook-raw.txt` (exact wording), page images to `misc/previews/`, and write a structured summary to `misc/rulebook.md` (components with counts, setup per player count, turn structure, end trigger, scoring categories in scoring order, tie breaker, solo rules, variants).
+- Rulebook: extract and summarise it with skill `bga-plan-from-rulebook` (`misc/rulebook-raw.txt`, page images in `misc/previews/`, structured `misc/rulebook.md`).
 - Update the **Project** section of `CLAUDE.md`: game, publisher, player count, scope (base game / expansions), and where the rules are. Replace the "This project starts from bga-base" bullet with the game's own notes as soon as there are any.
 - In the **Game repo or bga-base?** section of `CLAUDE.md`, replace `<commit>` with the base commit the game starts from: `git -C /Users/jordijansen/work/bga/bga-base log -1 --format='%h %s'` (if the base has uncommitted changes, say so and write "uncommitted, <date>"). Keep the section: it makes later sessions ask before porting generic changes to the base (skill `bga-port-to-base`).
 - `img/` is git-ignored but synced to Studio: keep the Studio metadata images there.
@@ -55,4 +55,4 @@ All must pass. Then deploy: the first time with `node scripts/deploy.mjs --dry-r
 
 ## 6. Plan the game
 
-Make a plan in `CLAUDE.md` (phases with `[ ]` / `[x]` status): components (skill `bga-add-game-items`), setup, game flow states (`bga-add-state`), actions and commands per turn step (`bga-add-action`, `bga-add-command`), free actions (`bga-add-free-action`), scoring + score sheet, options / stats (`bga-add-option-stat`), debug helpers and tests (`bga-debug-and-test`), zombie moves. End each phase with the `bga-code-reviewer` and `bga-rules-reviewer` subagents.
+Follow skill `bga-plan-from-rulebook` (rulebook extraction, `misc/rulebook.md`, open questions, plan). Art: skill `bga-assets`. Make a plan in `CLAUDE.md` (phases with `[ ]` / `[x]` status): components (skill `bga-add-game-items`), setup, game flow states (`bga-add-state`), actions and commands per turn step (`bga-add-action`, `bga-add-command`), free actions (`bga-add-free-action`), scoring + score sheet, options / stats (`bga-add-option-stat`), debug helpers and tests (`bga-debug-and-test`), zombie moves. End each phase with the `bga-code-reviewer` and `bga-rules-reviewer` subagents.

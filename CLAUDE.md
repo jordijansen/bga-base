@@ -130,6 +130,10 @@ Step-by-step recipes with templates for the repeating patterns. Use them instead
 | `bga-add-option-stat` | Game options, user preferences, statistics |
 | `bga-debug-and-test` | `debug_*` helpers, local PHP tests, Playwright Studio specs, the done checklist |
 | `bga-port-to-base` | A change in a game looks generic: decide game vs. base, ask the user, port it to bga-base (or pull base updates into a game) |
+| `bga-plan-from-rulebook` | After init (or for an expansion): rulebook PDF → `misc/rulebook-raw.txt` + page images → `misc/rulebook.md` → open questions to the user → phased `## Plan` with acceptance criteria in this file |
+| `bga-assets` | Game art: print files → sprite sheets in `img/` (≤ 4 MB each, ≤ 15 MB total), WebP / JPEG / palette PNG, `misc/sprites.json`, SCSS sprite positions |
+| `bga-release-checklist` | Feature complete: BGA's pre-release checklist as `misc/studio-checklist.md`, reviewers, Dry run build, requesting ALPHA / BETA |
+| `bga-bug-report` | A reported bug: triage, reproduce (debug helpers, checkpoints, server error), fix safely for running tables, regression test, bga-base check, reply draft |
 
 ## Review subagents (`.claude/agents/`)
 
