@@ -3,6 +3,8 @@
 /.idea/*
 # shared IntelliJ deployment mapping (uses the IDE-level SFTP server named "bga"; no credentials in it)
 !/.idea/deployment.xml
+# shared PHP language level (8.4 = BGA's version)
+!/.idea/php.xml
 .DS_Store
 /node_modules/
 # Composer dev tools (PHPStan): install with `composer install`

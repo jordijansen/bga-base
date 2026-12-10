@@ -4,5 +4,10 @@
     "license": "proprietary",
     "require-dev": {
         "phpstan/phpstan": "^2"
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.0"
+        }
     }
 }

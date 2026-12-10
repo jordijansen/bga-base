@@ -33,7 +33,7 @@ check('an occupied space is not legal', in_array(3, PlacementRules::legalSpaces(
 - Build items without the DB: `$card = new CardAnimal01(); $card->id = 1; $card->location = 'hand'; ...` (constructors aren't called by ItemManager either). Add helper factories to `tests/bootstrap.php` once several tests need them.
 - Framework classes the tested code uses must be stubbed in `bootstrap.php` (the ItemManager attributes are). If a class needs `Game::$instance`, the logic is in the wrong place: move it into a pure function that takes the data as parameters.
 - Good tests to have: scoring per category (with the rulebook's examples), setup numbers per player count / option, data checks (count per type, every `typeArg` resolves to a class, sprite indexes in range), edge cases of legal moves.
-- Local PHP is expected to be 8.4 (BGA's version), so tests can use 8.4 syntax. With an older local PHP, `tests/run.sh` strips typed class constants, but 8.4 syntax (`new X()->method()`) won't parse.
+- Local PHP is 8.4 or newer; write code for the 8.4 language level (BGA's version; PHPStan enforces it). With an older local PHP, `tests/run.sh` strips typed class constants, but 8.4 syntax (`new X()->method()`) won't parse.
 
 ## B. Debug helper
 
