@@ -1,0 +1,97 @@
+/**
+ *------
+ * BGA framework: © Gregory Isabelli <gisabelli@boardgamearena.com> & Emmanuel Colin <ecolin@boardgamearena.com>
+ * This code has been produced on the BGA studio platform for use on http://boardgamearena.com.
+ * See http://en.boardgamearena.com/#!doc/Studio for more information.
+ * -----
+ *
+ */
+@use "sass:list";
+@use 'sass:math';
+
+@use 'Variables';
+@use 'Fonts';
+@use 'SliderInput';
+@use 'Base';
+
+:root {
+  --icon-scale: 1;
+  --display-scale: 1;
+}
+
+#generalactions {
+  --icon-scale: 0.4;
+  button.action-button {
+    height: 38px;
+  }
+}
+
+// free actions panel under the status bar (UndoGameState)
+#jj-free-actions {
+  --icon-scale: 0.4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 0 2px;
+  margin-top: 4px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.25);
+
+  &.mg-hidden, &:empty {
+    display: none;
+  }
+
+  button.action-button {
+    height: 38px;
+  }
+}
+
+#pagemaintitletext, #gameaction_status, #logs .log, #chatbar .log{
+  --icon-scale: 0.4;
+}
+
+html, .mode_3d #game_play_area_background {
+  &.custom-background {
+    // background-image: url("img/mg-background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .whiteblock {
+    &:empty {
+      padding: 0 !important;
+    }
+    border-radius: 10px;
+  }
+}
+
+.mg-hidden {
+  display: none !important;
+}
+
+#mg-score-sheet-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+#mg-score-sheet {
+  .mg-score-total {
+    font-weight: bold;
+  }
+}
+
+#mg-game {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+body * {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+  -webkit-backface-visibility: hidden;
+}

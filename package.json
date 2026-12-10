@@ -1,0 +1,29 @@
+{
+   "name": "mygamejj",
+   "version": "1.0.0",
+   "description": "",
+   "main": "modules/js/Game.js",
+   "scripts": {
+      "build:ts": "rollup -c",
+      "build:scss": "sass --no-source-map src/scss/Game.scss mygamejj.css",
+      "watch:ts": "rollup -c -w",
+      "watch:scss": "sass --watch src/scss/Game.scss mygamejj.css",
+      "watch": "npm run watch:ts && npm run watch:scss",
+      "build": "npm run build:ts && npm run build:scss",
+      "deploy": "npm run build && node scripts/deploy.mjs",
+      "deploy:watch": "node scripts/deploy.mjs --watch",
+      "studio:login": "playwright test --project=login",
+      "studio:test": "playwright test --project=studio"
+   },
+   "author": "jordijansen",
+   "license": "MIT",
+   "devDependencies": {
+      "@playwright/test": "^1.65.1",
+      "@rollup/plugin-typescript": "^12.3.0",
+      "@types/node": "^26.6.6",
+      "rollup": "^4.53.3",
+      "sass": "^1.71.0",
+      "tslib": "^2.8.1",
+      "typescript": "^6.0.3"
+   }
+}

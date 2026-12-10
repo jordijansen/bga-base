@@ -1,0 +1,59 @@
+---
+name: bga-init-project
+description: Turn this bga-base copy into a new BGA game project. Use when starting a new game from the base (replacing the mygamejj / MyGame / mg- placeholders, filling in gameinfos, CLAUDE.md and the rules summary, first build).
+---
+
+# Init a new BGA project from bga-base
+
+Ask the user for anything below that you can't find out yourself (BGG page, rulebook PDF in the project, Studio project name).
+
+## 1. Collect the names
+
+| Placeholder | Meaning | Example |
+|---|---|---|
+| `mygamejj` | BGA Studio game name (lowercase, = folder on Studio, PHP namespace `Bga\Games\<name>`, CSS file `<name>.css`, URL `/1/<name>`) | `shallowsea` |
+| `MyGame` | TypeScript type prefix (`MyGamePlayer`, `MyGameGamedatas`) | `ShallowSea` |
+| `mg-` | DOM id / CSS class prefix (2-3 letters of the game) | `ss-` |
+| `My Game` | Display name | `Shallow Sea` |
+
+## 2. Replace the placeholders
+
+Run from the project root (macOS `sed -i ''`). Order matters: `mygamejj` before the prefix.
+
+```bash
+NAME=shallowsea TYPE=ShallowSea PREFIX=ss DISPLAY="Shallow Sea"
+FILES=$(grep -rlE 'mygamejj|MyGame|mg-|My Game' --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=img --exclude-dir=.claude .)
+sed -i '' -e "s/mygamejj/$NAME/g" -e "s/MyGame/$TYPE/g" -e "s/mg-/$PREFIX-/g" -e "s/My Game/$DISPLAY/g" $FILES
+rm -f mygamejj.css
+grep -rnE 'mygamejj|MyGame|mg-|My Game' --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.claude . # must print nothing
+```
+
+Don't change `jj-` (shared engine prefix), the `Bga\GameFramework` names or `.claude/` (the skills use `<game>` / `<Type>` / `<prefix>-` and stay generic).
+
+## 3. Fill in the metadata
+
+- `gameinfos.jsonc`: `publisher`, `publisher_website`, `publisher_bgg_id`, `bgg_id`, `players`, `estimated_duration`, `player_colors` (one per max player, hex without `#`), `tie_breaker_description` (or `""`), `favorite_colors_support`, `solo_mode_ranked`, `game_interface_width.min`.
+- `gameoptions.jsonc` / `stats.jsonc`: keep Live scoring and `turns`, add the game's own later (skill `bga-add-option-stat`).
+- `package.json`: the `name` is already replaced.
+
+## 4. Rules and docs
+
+- If the rulebook is in the project (PDF / images), extract it to `misc/rulebook-raw.txt` (exact wording), page images to `misc/previews/`, and write a structured summary to `misc/rulebook.md` (components with counts, setup per player count, turn structure, end trigger, scoring categories in scoring order, tie breaker, solo rules, variants).
+- Update the **Project** section of `CLAUDE.md`: game, publisher, player count, scope (base game / expansions), and where the rules are. Replace the "This project starts from bga-base" bullet with the game's own notes as soon as there are any.
+- In the **Game repo or bga-base?** section of `CLAUDE.md`, replace `<commit>` with the base commit the game starts from: `git -C /Users/jordijansen/work/bga/bga-base log -1 --format='%h %s'` (if the base has uncommitted changes, say so and write "uncommitted, <date>"). Keep the section: it makes later sessions ask before porting generic changes to the base (skill `bga-port-to-base`).
+- `img/` is git-ignored but synced to Studio: keep the Studio metadata images there.
+
+## 5. First build and check
+
+```bash
+npm install --include=dev
+npm run build
+npx tsc --noEmit
+sh tests/run.sh
+```
+
+All must pass. Then deploy: the first time with `node scripts/deploy.mjs --dry-run --all --prune` (check the list: `--prune` removes the Studio template files such as `modules/php/States/PlayerTurn.php` and `src-disabled/`; ask the user before running it for real), then `node scripts/deploy.mjs --all --prune`; afterwards `npm run deploy`. The renamed `.idea/deployment.xml` maps the project to `/<game>/` for IntelliJ users. Create a table and check that the placeholder turn (DummyAction → Confirm) runs. `npm run studio:login` + `STUDIO_TABLE=<id> npm run studio:test` runs the smoke spec.
+
+## 6. Plan the game
+
+Make a plan in `CLAUDE.md` (phases with `[ ]` / `[x]` status): components (skill `bga-add-game-items`), setup, game flow states (`bga-add-state`), actions and commands per turn step (`bga-add-action`, `bga-add-command`), free actions (`bga-add-free-action`), scoring + score sheet, options / stats (`bga-add-option-stat`), debug helpers and tests (`bga-debug-and-test`), zombie moves.

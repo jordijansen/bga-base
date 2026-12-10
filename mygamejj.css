@@ -1,0 +1,426 @@
+@charset "UTF-8";
+/**
+ *------
+ * BGA framework: © Gregory Isabelli <gisabelli@boardgamearena.com> & Emmanuel Colin <ecolin@boardgamearena.com>
+ * This code has been produced on the BGA studio platform for use on http://boardgamearena.com.
+ * See http://en.boardgamearena.com/#!doc/Studio for more information.
+ * -----
+ *
+ */
+.jj-slider-input {
+  /*********** Baseline, reset styles ***********/
+}
+.jj-slider-input input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+.jj-slider-input {
+  /* Removes default focus */
+}
+.jj-slider-input input[type=range]:focus {
+  outline: none;
+}
+.jj-slider-input {
+  /******** Chrome, Safari, Opera and Edge Chromium styles ********/
+  /* slider track */
+}
+.jj-slider-input input[type=range]::-webkit-slider-runnable-track {
+  background-color: #241e20;
+  border-radius: 0.5rem;
+  height: 1rem;
+}
+.jj-slider-input {
+  /* slider thumb */
+}
+.jj-slider-input input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; /* Override default look */
+  appearance: none;
+  margin-top: -4px; /* Centers thumb on the track */
+  background-color: #f6a700;
+  border-radius: 1rem;
+  height: 1.5rem;
+  width: 1.5rem;
+}
+.jj-slider-input input[type=range]:focus::-webkit-slider-thumb {
+  outline: 3px solid #f6a700;
+  outline-offset: 0.125rem;
+}
+.jj-slider-input {
+  /*********** Firefox styles ***********/
+  /* slider track */
+}
+.jj-slider-input input[type=range]::-moz-range-track {
+  background-color: #241e20;
+  border-radius: 0.5rem;
+  height: 1rem;
+}
+.jj-slider-input {
+  /* slider thumb */
+}
+.jj-slider-input input[type=range]::-moz-range-thumb {
+  background-color: #f6a700;
+  border: none; /*Removes extra border that FF applies*/
+  border-radius: 1rem;
+  height: 1.5rem;
+  width: 1.5rem;
+}
+.jj-slider-input input[type=range]:focus::-moz-range-thumb {
+  outline: 3px solid #f6a700;
+  outline-offset: 0.125rem;
+}
+.jj-slider-input #jj-slider-input-slider-value {
+  font-size: 1.5em;
+}
+
+.bga-cards_card-side.selectable, .bga-cards_selectable-slot {
+  outline: 4px rgb(80, 200, 255) dashed !important;
+  outline-offset: -2px;
+  cursor: pointer;
+}
+
+.bga-cards_card-side.selected, .bga-cards_selected-slot {
+  outline: 4px rgb(124, 252, 0) solid !important;
+  outline-offset: -2px;
+  cursor: pointer;
+}
+
+.bga-cards_card-side.unselectable, .bga-cards_unselectable-slot {
+  filter: brightness(0.6);
+  cursor: not-allowed;
+}
+
+html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
+  box-shadow: none !important;
+  filter: unset !important;
+  -webkit-filter: unset !important;
+}
+
+@keyframes jj-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+@keyframes jj-flash {
+  0% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+  }
+  100% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+@keyframes jj-red-color-transition {
+  0% {
+    color: #000;
+  }
+  70% {
+    color: red;
+  }
+  100% {
+    color: #000;
+  }
+}
+@keyframes jj-font-size-increase {
+  0% {
+    opacity: 1;
+    font-size: 16px;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+  100% {
+    opacity: 1;
+    font-size: 64px;
+    box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+  }
+}
+.slot-stock .slot.selectable {
+  outline: 4px rgb(80, 200, 255) dashed !important;
+  outline-offset: -2px;
+  cursor: pointer;
+}
+.slot-stock .slot.selected {
+  outline: 4px rgb(124, 252, 0) solid !important;
+  outline-offset: -2px;
+  cursor: pointer;
+}
+.slot-stock .slot.unselectable {
+  filter: brightness(0.6);
+  cursor: not-allowed;
+}
+
+.standard_popin_underlay {
+  background: #777;
+}
+
+#jj-preferences-panel {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  height: auto !important;
+  position: relative;
+  z-index: 99;
+  top: 0;
+  border-radius: 5px;
+  margin-left: -3px;
+  margin-right: -3px;
+}
+#jj-preferences-panel #jj-preferences-panel-toggle-button {
+  font-size: 35px;
+  text-align: center;
+  padding: 5px;
+  cursor: pointer;
+}
+#jj-preferences-panel #jj-preferences-panel-content {
+  width: 95%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+#jj-preferences-panel #jj-preferences-panel-content .jj-preferences-panel-category-label {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 5px;
+  border: 1px solid darkgray;
+  text-align: center;
+  padding: 5px;
+  width: 100%;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+#jj-preferences-panel #jj-preferences-panel-content .jj-preferences-panel-preference-wrapper {
+  width: 100%;
+  padding: 3px 0;
+}
+#jj-preferences-panel #jj-preferences-panel-content .jj-preferences-panel-preference-wrapper label {
+  font-weight: bold;
+}
+#jj-preferences-panel #jj-preferences-panel-content .jj-preferences-panel-preference-wrapper.jj-select-input select {
+  width: 100%;
+  font-size: 16px;
+}
+
+.jj-icon-stock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+.jj-icon-stock .icon-stock-counter {
+  text-shadow: #000 0 0 2px, #000 0 0 2px, #000 0 0 2px, #000 0 0 2px, #000 0 0 2px, #000 0 0 2px;
+  font-weight: bolder;
+  font-size: 14px;
+  color: white;
+}
+
+#jj-zoom-controls {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 0 0 5px 5px;
+  padding: 5px;
+  margin-top: -5px;
+  z-index: 99;
+}
+#jj-zoom-controls i {
+  font-size: 30px;
+}
+#jj-zoom-controls .bgabutton {
+  margin-bottom: 4px;
+  margin-top: 4px;
+}
+
+.jj-card-tooltip-wrapper {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  max-width: 500px;
+}
+.jj-card-tooltip-wrapper .jj-card-tooltip-divider {
+  height: 150px;
+  width: 2px;
+  background-color: black;
+}
+
+.jj-player-hand {
+  width: 100%;
+}
+
+.static-hand .jj-player-own-hand {
+  justify-content: center;
+  width: 100%;
+}
+.static-hand #jj-floating-hand-toggle-button {
+  display: none;
+}
+
+.floating-hand .mobile_version .jj-player-own-hand {
+  padding-bottom: 65px;
+  width: 100%;
+}
+.floating-hand .jj-player-own-hand {
+  position: fixed;
+  transition: bottom 0.3s ease-in-out;
+  bottom: 0;
+  left: 0;
+  max-width: calc(100% - 250px);
+  min-width: 125px;
+  width: auto;
+  z-index: 4;
+  padding: 5px 5px 30px 5px;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 5px 5px 0 0;
+  overflow: visible;
+}
+.floating-hand .jj-player-own-hand:has(> :last-child:nth-child(1)) {
+  display: none;
+}
+.floating-hand .jj-player-own-hand #jj-floating-hand-toggle-button {
+  display: flex;
+  position: absolute;
+  left: 50px;
+  top: -40px;
+  height: 40px;
+  width: 40px;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+}
+
+#bga-jump-to_controls .bga-jump-to_link {
+  border-width: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 0 5px 5px 0;
+  color: white;
+  padding: 5px;
+}
+
+.toogle_buttons_visibility.scrollmap_button_wrapper, .scrollmap_button_wrapper.info, .scrollmap_button_wrapper.show_settings {
+  display: none !important;
+}
+
+.show_settings.scrollmap_button_wrapper {
+  position: static !important;
+}
+
+.scrollmap_icon {
+  padding: 8px;
+  font-size: 20px !important;
+}
+
+.scrollmap_btns_flex {
+  display: flex;
+}
+.scrollmap_btns_flex .scrollmap_button_wrapper {
+  width: unset;
+  height: unset;
+  margin: 5px;
+}
+
+.mg-tooltip {
+  max-width: 300px;
+}
+.mg-tooltip h3 {
+  margin: 0 0 4px 0;
+}
+.mg-tooltip p {
+  margin: 0 0 4px 0;
+}
+.mg-tooltip .mg-tooltip-flavor {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+:root {
+  --icon-scale: 1;
+  --display-scale: 1;
+}
+
+#generalactions {
+  --icon-scale: 0.4;
+}
+#generalactions button.action-button {
+  height: 38px;
+}
+
+#jj-free-actions {
+  --icon-scale: 0.4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 0 2px;
+  margin-top: 4px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.25);
+}
+#jj-free-actions.mg-hidden, #jj-free-actions:empty {
+  display: none;
+}
+#jj-free-actions button.action-button {
+  height: 38px;
+}
+
+#pagemaintitletext, #gameaction_status, #logs .log, #chatbar .log {
+  --icon-scale: 0.4;
+}
+
+html.custom-background, .mode_3d #game_play_area_background.custom-background {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+html .whiteblock:empty, .mode_3d #game_play_area_background .whiteblock:empty {
+  padding: 0 !important;
+}
+html .whiteblock, .mode_3d #game_play_area_background .whiteblock {
+  border-radius: 10px;
+}
+
+.mg-hidden {
+  display: none !important;
+}
+
+#mg-score-sheet-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+#mg-score-sheet .mg-score-total {
+  font-weight: bold;
+}
+
+#mg-game {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+body * {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+  -webkit-backface-visibility: hidden;
+}

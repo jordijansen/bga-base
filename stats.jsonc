@@ -1,0 +1,9 @@
+{
+    // Statistics for the table
+    "table": {},
+
+    // Statistics for each player (ids 10+). Initialised in SetupTrait::setupNewGame.
+    "player": {
+        "turns": {"id": 10, "name": "Turns played", "type": "int"}
+    }
+}

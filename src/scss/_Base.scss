@@ -1,0 +1,339 @@
+@use "sass:list";
+@use 'sass:math';
+
+@use 'Variables';
+
+@mixin selectable($opacity: 1, $width: 4px) {
+  outline: $width rgba(80, 200, 255, $opacity) dashed !important;
+  outline-offset: calc(math.div($width, 2) * -1);
+  cursor: pointer;
+}
+
+@mixin selected($opacity: 1, $width: 4px) {
+  outline: $width rgba(124, 252, 0, $opacity) solid !important;
+  outline-offset: calc(math.div($width, 2) * -1);
+  cursor: pointer;
+}
+
+@mixin unselectable() {
+  filter: brightness(0.6);
+  cursor: not-allowed;
+}
+
+// uses the `scale` property (not `transform`) so it combines with the rotation bga-cards applies to a card
+@mixin hover-effect() {
+  transition: scale ease-in-out 100ms;
+
+  &:hover {
+    scale: 1.05;
+    z-index: 1;
+  }
+}
+
+@mixin getBackgroundPosition($x, $maxx, $maxy) {
+  $x: $x - 1;
+  background-position-x: math.div($x % $maxx * 100%, ($maxx - 1));
+  @if ($maxy > 1) {
+    background-position-y: math.div(math.floor(math.div($x, $maxx)) * 100%, ($maxy - 1));
+  }
+  background-size: $maxx * 100%;
+}
+
+.bga-cards_card-side.selectable, .bga-cards_selectable-slot {
+  @include selectable();
+}
+
+.bga-cards_card-side.selected, .bga-cards_selected-slot {
+  @include selected();
+}
+
+.bga-cards_card-side.unselectable, .bga-cards_unselectable-slot{
+  @include unselectable();
+}
+
+
+html, .mode_3d #game_play_area_background {
+  &.quality-low {
+      * {
+        box-shadow: none !important;
+        filter: unset !important;
+        -webkit-filter: unset !important;
+      }
+    }
+  }
+
+@keyframes jj-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+@keyframes jj-flash {
+  0% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+  }
+
+  100% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+@keyframes jj-red-color-transition {
+  0% {
+    color: #000;
+  }
+  70% {
+    color: red;
+  }
+  100% {
+    color: #000;
+  }
+}
+
+@keyframes jj-font-size-increase {
+  0% {
+    opacity: 1;
+    font-size: 16px;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+
+  100% {
+    opacity: 1;
+    font-size: 64px;
+    box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+  }
+}
+
+.slot-stock {
+  .slot {
+    &.selectable {
+      @include selectable();
+    }
+    &.selected {
+      @include selected();
+    }
+    &.unselectable {
+      @include unselectable();
+    }
+  }
+}
+
+.standard_popin_underlay {
+  background: #777;
+}
+
+#jj-preferences-panel {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  height: auto !important;
+  position: relative;
+  z-index: 99;
+  top: 0;
+  border-radius: 5px;
+  margin-left: -3px;
+  margin-right: -3px;
+
+  #jj-preferences-panel-toggle-button {
+    font-size: 35px;
+    text-align: center;
+    padding: 5px;
+    cursor: pointer;
+  }
+  #jj-preferences-panel-content {
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    .jj-preferences-panel-category-label {
+      background: rgba(255,255,255,0.7);
+      border-radius: 5px;
+      border: 1px solid darkgray;
+      text-align: center;
+      padding: 5px;
+      width: 100%;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    .jj-preferences-panel-preference-wrapper {
+      width: 100%;
+      padding: 3px 0;
+      label {
+        font-weight: bold;
+      }
+      &.jj-select-input {
+        select {
+          width: 100%;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
+
+.jj-icon-stock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: none !important;
+  -webkit-filter: none !important;
+  .icon-stock-counter {
+    text-shadow: #000 0 0 2px, #000 0 0 2px, #000 0 0 2px, #000 0 0 2px, #000 0 0 2px, #000 0 0 2px;
+    font-weight: bolder;
+    font-size: 14px;
+    color:white;
+  }
+}
+
+#jj-zoom-controls {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(255,255,255,0.5);
+  border-radius: 0 0 5px 5px;
+  padding: 5px;
+  margin-top: -5px;
+  z-index: 99;
+  i {
+    font-size: 30px;
+  }
+  .bgabutton {
+    margin-bottom: 4px;
+    margin-top: 4px;
+  }
+}
+
+.jj-card-tooltip-wrapper {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  max-width: 500px;
+  .jj-card-tooltip-divider {
+    height: 150px;
+    width: 2px;
+    background-color: black;
+  }
+}
+
+.jj-player-hand {
+  width: 100%;
+}
+
+.static-hand {
+  .jj-player-own-hand {
+    justify-content: center;
+    width: 100%;
+  }
+  #jj-floating-hand-toggle-button {
+    display: none;
+  }
+}
+.floating-hand {
+  .mobile_version {
+    .jj-player-own-hand {
+      padding-bottom: 65px;
+      width: 100%;
+    }
+  }
+  .jj-player-own-hand {
+    position: fixed;
+    transition: bottom 0.3s ease-in-out;
+    bottom: 0;
+    left: 0;
+    max-width: calc(100% - 250px);
+    min-width: 125px;
+    width: auto;
+    z-index: 4;
+    padding: 5px 5px 30px 5px;
+    justify-content: center;
+    background-color: rgba(0,0,0,0.5);
+    border-radius: 5px 5px 0 0;
+    overflow: visible;
+    &:has(> :last-child:nth-child(1)) {
+      display: none;
+    }
+    #jj-floating-hand-toggle-button {
+      display: flex;
+      position: absolute;
+      left: 50px;
+      top: -40px;
+      height: 40px;
+      width: 40px;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      background-color: rgba(0,0,0,0.5);
+      border-radius: 5px 5px 0 0;
+      cursor: pointer;
+    }
+  }
+}
+
+#bga-jump-to_controls .bga-jump-to_link {
+  border-width: 0;
+  background-color: rgba(0,0,0,0.5);
+  border-radius: 0 5px 5px 0;
+  color: white;
+  padding: 5px;
+}
+
+// SCROLLMAP
+.toogle_buttons_visibility.scrollmap_button_wrapper, .scrollmap_button_wrapper.info, .scrollmap_button_wrapper.show_settings {
+  display: none !important;
+}
+
+.show_settings.scrollmap_button_wrapper {
+  position: static !important;
+}
+.scrollmap_btns_flex {
+
+}
+
+.scrollmap_icon {
+  padding: 8px;
+  font-size: 20px !important;
+}
+.scrollmap_btns_flex {
+  display: flex;
+  .scrollmap_button_wrapper {
+    width: unset;
+    height: unset;
+    margin: 5px;
+  }
+}
+
+.mg-tooltip {
+  max-width: 300px;
+
+  h3 {
+    margin: 0 0 4px 0;
+  }
+
+  p {
+    margin: 0 0 4px 0;
+  }
+
+  .mg-tooltip-flavor {
+    font-style: italic;
+    opacity: 0.8;
+  }
+}

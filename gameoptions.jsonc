@@ -1,0 +1,21 @@
+{
+  // option ids should be between 100 and 199
+  // See https://en.doc.boardgamearena.com/Options_and_preferences:_gameoptions.json,_gamepreferences.json for more details
+  // Option ids are mirrored in modules/php/Constants.php (OPTION_*)
+
+  "100": {
+    "name": "Live scoring",
+    "values": {
+      "1": {
+        "name": "Enabled",
+        "description": "The player panel scores show the current score during the game."
+      },
+      "2": {
+        "name": "Disabled",
+        "description": "Scores are only shown at the end of the game.",
+        "tmdisplay": "No live scoring"
+      }
+    },
+    "default": 1
+  }
+}

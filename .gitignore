@@ -1,0 +1,12 @@
+/img/*
+/high-res-img/*.png
+/.idea/*
+# shared IntelliJ deployment mapping (uses the IDE-level SFTP server named "bga"; no credentials in it)
+!/.idea/deployment.xml
+.DS_Store
+/node_modules/
+__pycache__/
+# Playwright: the session and results live outside the project (playwright.config.ts); these are a safety net
+/playwright-report/
+/test-results/
+/playwright/.auth/

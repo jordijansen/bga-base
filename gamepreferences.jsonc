@@ -1,0 +1,78 @@
+{
+  "102": {
+    "name": "Background",
+    "values": {
+      "1": {
+        "name": "Custom (Thematic)",
+        "cssPref": "custom-background"
+      },
+      "2": {
+        "name": "BGA Default"
+      }
+    },
+    "default": 1
+  },
+  "103": {
+    "name": "Display Quality",
+    "values": {
+      "1": {
+        "name": "High (Default)"
+      },
+      "2": {
+        "name": "Low (Better Performance)",
+        "cssPref": "quality-low"
+      }
+    },
+    "default": 1
+  },
+  "104": {
+    "name": "Animation Duration",
+    "needReload": true,
+    "values": {
+      "1": {
+        "name": "Instant"
+      },
+      "2": {
+        "name": "Very Fast"
+      },
+      "3": {
+        "name": "Fast"
+      },
+      "4": {
+        "name": "Normal (Default)"
+      },
+      "5": {
+        "name": "Slow"
+      },
+      "6": {
+        "name": "Very Slow"
+      }
+    },
+    "default": 4
+  },
+  "105": {
+    "name": "Show Confirmation Dialogs",
+    "needReload": true,
+    "values": {
+      "1": {
+        "name": "Enabled"
+      },
+      "2": {
+        "name": "Disabled"
+      }
+    },
+    "default": 1
+  },
+  "107": {
+    "name": "Auto Confirm Timer",
+    "values": {
+      "1": {
+        "name": "Enabled"
+      },
+      "2": {
+        "name": "Disabled"
+      }
+    },
+    "default": 1
+  }
+}
