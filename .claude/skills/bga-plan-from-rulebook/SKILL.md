@@ -50,12 +50,38 @@ Items marked **[VERIFY]** are inferred and must be checked against the page imag
 ## Tie breaker
 ## Solo mode / Variants / Expansions
 ## Card / tile reference  (per card: id, name, effect text; or point to a data file in misc/)
-## Open questions         (ambiguities; each with options, for the user to decide)
+## Open questions         (ambiguities; each with options, for the user to decide; answered ones move to SpecialRulings.md)
 ```
 
 - Don't paraphrase effects loosely: keep the rulebook's wording for effects and scoring.
 - Component data that will become code (card list with costs / effects, tile layouts) goes into a data file in `misc/` (`misc/card-data.json`) so classes can be generated from it.
-- Present the **Open questions** to the user (`AskQuestion`, one per decision) and record the answers in `CLAUDE.md` under `## Rules decisions` (BGA-specific choices: "at any time" → free action on own turn, automatic vs chosen, hidden info).
+- Present the **Open questions** to the user (`AskQuestion`, one per decision) and record every answer in `misc/SpecialRulings.md` (format below); in `misc/rulebook.md`, replace the answered questions with a pointer to the ruling ids. Pure BGA implementation choices that aren't rules (metadata, UI) go in `CLAUDE.md` under `## Rules decisions`.
+
+### `misc/SpecialRulings.md`
+
+The single list of rulings on rules the rulebook leaves open, ambiguous or contradictory (bga-base ships an empty template: fill it in, replace the `R1` placeholder). The code follows it; it wins over `misc/rulebook.md`. Every ruling has a question, an answer and a source:
+- **Developer**: decided by the developer (with the date).
+- **Publisher**: confirmed by the publisher / designer (who, where, date).
+- **BGG**: from a BoardGameGeek thread (link).
+
+```markdown
+# <Game> – Special Rulings
+
+<one line: what this file is, that the code follows it, the three sources>
+
+| # | Topic | Rulebook |
+|---|---|---|
+| R1 | <topic> | p.<n> |
+
+## R1 <topic>
+- **Question**: <the ambiguity, quoting the rulebook line(s)>
+- **Answer**: <the ruling, exact and testable>
+- **Source**: Developer, <date> | Publisher (<who>, <where>), <date> | BGG (<link>)
+```
+
+- Number rulings `R1`, `R2`, … and never reuse a number; a changed ruling keeps its id and notes the old answer / source.
+- Reference rulings in code comments and tests where they decide behaviour (`// SpecialRulings R3`), so a changed ruling is easy to trace.
+- Add new rulings whenever a question comes up later (from the `bga-rules-reviewer`, a bug report, a playtest), not only at the start.
 
 ## 3. Write the plan in `CLAUDE.md`
 
@@ -96,4 +122,4 @@ Done when:
 
 ## 4. Hand-off
 
-Tell the user: the rulebook summary, the open questions and their recorded answers, and the plan; ask for approval of the plan before starting P1.
+Tell the user: the rulebook summary, the open questions and their rulings in `misc/SpecialRulings.md`, and the plan; ask for approval of the plan before starting P1.

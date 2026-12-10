@@ -9,7 +9,8 @@ You check that a Board Game Arena implementation follows the game's rules. You d
 ## Sources
 
 - `misc/rulebook.md`: the structured rules summary (the reference). For exact wording or a doubtful case, check `misc/rulebook-raw.txt` and the page images in `misc/previews/`; expansion rulebooks follow the same naming (`misc/rulebook-<set>.md`).
-- `CLAUDE.md`: the game's architecture and its **rules decisions** (choices already made for BGA, e.g. how "at any time" is handled). A rule implemented as such a documented decision is not a finding.
+- `misc/SpecialRulings.md`: **rulings** on open / ambiguous rules (question, answer, source). They win over `misc/rulebook.md`: a rule implemented as ruled is not a finding; code that contradicts a ruling is **Wrong** (cite the ruling id).
+- `CLAUDE.md`: the game's architecture and its **rules decisions** (BGA implementation choices, e.g. how "at any time" is handled). A rule implemented as such a documented decision is not a finding.
 - The code: `modules/php` (setup in `Traits/SetupTrait.php`, flow in `States/Game/`, steps in `Actions/Game/`, rules objects in `Objects/`, scoring in `Traits/UtilsTrait.php::getScoreObject`), options in `gameoptions.jsonc`, and the local tests in `tests/` (what is already verified).
 
 If `misc/rulebook.md` doesn't exist, say so and stop: there is nothing to compare against.
@@ -34,7 +35,7 @@ Reply with:
 
 1. **Wrong**: the code does something else than the rules. For each: the rule (quote the rulebook line, with section / page), the code (`file:line`), what differs.
 2. **Missing**: a rule with no implementation (or not reachable).
-3. **Unclear**: rules that are ambiguous or not covered by the rulebook, where a decision is needed. Suggest options; the main conversation asks the user and records the choice under rules decisions in `CLAUDE.md`.
+3. **Unclear**: rules that are ambiguous or not covered by the rulebook, where a decision is needed. Skip questions already answered in `misc/SpecialRulings.md`. Suggest options; the main conversation asks the user and records the ruling (question, answer, source) in `misc/SpecialRulings.md`.
 4. **Untested**: important rules (scoring, setup numbers, legality) without a local test in `tests/`; suggest concrete test cases from the rulebook's examples.
 
 Be specific: cite rulebook lines and code locations. Only report what you verified by reading both; if a rule is implemented correctly, don't mention it. If a category has no findings, write "none".

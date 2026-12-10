@@ -8,6 +8,7 @@ This is a Board Game Arena (BGA) Studio version of **My Game** (<publisher>, <n>
 
 - This project starts from the `bga-base` framework: a generic action / undo engine, placeholder game flow and build setup. Replace the `mygamejj` / `MyGame` / `mg-` placeholders first (see `README.md`), then fill in this file (project, rules, architecture) as the game takes shape. (bga-base itself is the Studio project `mygamejj`, used to run the base as a sample game.)
 - Rules summary: `misc/rulebook.md` (raw extraction: `misc/rulebook-raw.txt`, page previews: `misc/previews/`).
+- **Special rulings: `misc/SpecialRulings.md`**. Every rule question the rulebook leaves open, with the answer and its source (Developer / Publisher / BGG). The code follows them; they win over `misc/rulebook.md`. Record each new ruling there (next `R<n>`), and reference it in code comments / tests where it matters (`// SpecialRulings R3`). Format: skill `bga-plan-from-rulebook`.
 - `misc/` is not deployed (rules summaries, sprite indexes, build tools). `img/` is git-ignored (`/img/*` in `.gitignore`), but deployed to Studio like every other project file (see Deploy).
 
 ## Game repo or bga-base?
@@ -130,7 +131,7 @@ Step-by-step recipes with templates for the repeating patterns. Use them instead
 | `bga-add-option-stat` | Game options, user preferences, statistics |
 | `bga-debug-and-test` | `debug_*` helpers, local PHP tests, Playwright Studio specs, the done checklist |
 | `bga-port-to-base` | A change in a game looks generic: decide game vs. base, ask the user, port it to bga-base (or pull base updates into a game) |
-| `bga-plan-from-rulebook` | After init (or for an expansion): rulebook PDF → `misc/rulebook-raw.txt` + page images → `misc/rulebook.md` → open questions to the user → phased `## Plan` with acceptance criteria in this file |
+| `bga-plan-from-rulebook` | After init (or for an expansion): rulebook PDF → `misc/rulebook-raw.txt` + page images → `misc/rulebook.md` → open questions to the user → rulings in `misc/SpecialRulings.md` → phased `## Plan` with acceptance criteria in this file |
 | `bga-assets` | Game art: print files → sprite sheets in `img/` (≤ 4 MB each, ≤ 15 MB total), WebP / JPEG / palette PNG, `misc/sprites.json`, SCSS sprite positions |
 | `bga-release-checklist` | Feature complete: BGA's pre-release checklist as `misc/studio-checklist.md`, reviewers, Dry run build, requesting ALPHA / BETA |
 | `bga-bug-report` | A reported bug: triage, reproduce (debug helpers, checkpoints, server error), fix safely for running tables, regression test, bga-base check, reply draft |
@@ -142,9 +143,9 @@ Read-only reviewers that return findings; the main conversation fixes them (or a
 | Agent | When |
 |---|---|
 | `bga-code-reviewer` | After implementing an action, command, state or feature, before calling it done: checks the diff against the engine rules (Commands for every change, undo, zombie, i18n, private data, notification handlers, conventions) and runs `npm run check`; flags bga-base candidates |
-| `bga-rules-reviewer` | After a phase / action / scoring rule, and before a release: compares the code with `misc/rulebook.md` and reports wrong, missing, unclear and untested rules |
+| `bga-rules-reviewer` | After a phase / action / scoring rule, and before a release: compares the code with `misc/rulebook.md` and `misc/SpecialRulings.md` and reports wrong, missing, unclear and untested rules |
 
-Run `bga-code-reviewer` at the end of every feature (step 6 below). Record the user's answers to "unclear" rules under rules decisions in `CLAUDE.md`.
+Run `bga-code-reviewer` at the end of every feature (step 6 below). Record the user's answers to "unclear" rules as rulings in `misc/SpecialRulings.md`.
 
 ## Adding a new game mechanic (typical flow)
 

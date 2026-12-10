@@ -38,7 +38,7 @@ Don't change `jj-` (shared engine prefix), the `Bga\GameFramework` names or `.cl
 
 ## 4. Rules and docs
 
-- Rulebook: extract and summarise it with skill `bga-plan-from-rulebook` (`misc/rulebook-raw.txt`, page images in `misc/previews/`, structured `misc/rulebook.md`).
+- Rulebook: extract and summarise it with skill `bga-plan-from-rulebook` (`misc/rulebook-raw.txt`, page images in `misc/previews/`, structured `misc/rulebook.md`, rulings on open rules questions with question / answer / source in `misc/SpecialRulings.md`).
 - Update the **Project** section of `CLAUDE.md`: game, publisher, player count, scope (base game / expansions), and where the rules are. Replace the "This project starts from bga-base" bullet with the game's own notes as soon as there are any.
 - In the **Game repo or bga-base?** section of `CLAUDE.md`, replace `<commit>` with the base commit the game starts from: `git -C /Users/jordijansen/work/bga/bga-base log -1 --format='%h %s'` (if the base has uncommitted changes, say so and write "uncommitted, <date>"). Keep the section: it makes later sessions ask before porting generic changes to the base (skill `bga-port-to-base`).
 - `img/` is git-ignored but synced to Studio: keep the Studio metadata images there.
