@@ -61,7 +61,7 @@ function debug_giveCard(int $typeArg, int $playerId = 0)
 
 ## C. Studio spec (Playwright)
 
-Setup once: `npm run studio:login`. Deploy first (`npm run deploy`), then run: `STUDIO_TABLE=<table id> npm run studio:test`. Helpers in `tests/studio/studio.ts`: `openTable`, `reload`, `readState`, `stateArgs`, `perform`, `performInput`, `debug`, `asActivePlayer`, `expectAction`, `snapshot`, `expectNoGameErrors`.
+Setup once: `npm run studio:login`. Then: `npm run deploy` → `npm run studio:table` (a fresh, started table; its id is saved) → `npm run studio:test` (`STUDIO_TABLE=<id>` overrides the saved table). Make a new table for specs that change the table, and after setup changes (setup only runs on new tables). Helpers in `tests/studio/studio.ts`: `openTable`, `reload`, `readState`, `stateArgs`, `perform`, `performInput`, `debug`, `asActivePlayer`, `expectAction`, `snapshot`, `expectNoGameErrors`.
 
 ```ts
 import {expect, test} from '@playwright/test';
@@ -85,7 +85,7 @@ test('take a card, then undo', async ({page}) => {
 ```
 
 - Extend `snapshot()` in `studio.ts` with the game's gamedatas (items with location, counters), so undo specs compare everything.
-- Every spec skips without `STUDIO_TABLE`; say in the header comment if it changes the table.
+- Every spec skips without a table (`STUDIO_TABLE` or a saved `npm run studio:table`); say in the header comment if it changes the table.
 - Type-check specs: `npx tsc --noEmit --ignoreConfig --module es2022 --moduleResolution bundler --target es2022 --skipLibCheck --types node tests/studio/*.ts playwright.config.ts`.
 - Typical specs per game: undo (Undo / Restart per step), reload at each step of a turn, zombie (debug helper that plays zombie moves), scoring with live scoring.
 

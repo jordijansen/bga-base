@@ -13,7 +13,8 @@
       "deploy": "npm run build && node scripts/deploy.mjs",
       "deploy:watch": "node scripts/deploy.mjs --watch",
       "studio:login": "playwright test --project=login",
-      "studio:test": "playwright test --project=studio"
+      "studio:test": "playwright test --project=studio",
+      "studio:table": "node scripts/studio-table.mjs create"
    },
    "author": "jordijansen",
    "license": "MIT",

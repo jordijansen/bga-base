@@ -6,10 +6,12 @@ import * as path from 'path';
  * Studio browser tests (tests/studio). Everything Playwright writes lives outside the project, because every project
  * file is synced to BGA Studio over SFTP: the saved login session and the results / screenshots.
  *   npm run studio:login   once, log in by hand (session saved, no password stored)
- *   npm run studio:test    run the specs (STUDIO_TABLE=<table id> for the specs that need an open table)
+ *   npm run studio:table   create + start a test table (its id is saved for the specs)
+ *   npm run studio:test    run the specs (STUDIO_TABLE=<table id> overrides the saved table)
+ * BGA_AUTH=<file> uses another saved session (e.g. one from another game's project: same Studio account).
  */
 export const STATE_DIR = path.join(os.homedir(), '.bga-mygamejj-playwright');
-export const AUTH_FILE = path.join(STATE_DIR, 'auth.json');
+export const AUTH_FILE = process.env.BGA_AUTH ?? path.join(STATE_DIR, 'auth.json');
 
 export default defineConfig({
     testDir: 'tests/studio',

@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build)",
+      "Bash(npm run build:ts)",
+      "Bash(npm run build:scss)",
+      "Bash(npm run deploy)",
+      "Bash(npm run studio:test*)",
+      "Bash(STUDIO_TABLE=* npm run studio:test*)",
+      "Bash(npx tsc --noEmit*)",
+      "Bash(sh tests/run.sh)",
+      "Bash(node scripts/deploy.mjs)",
+      "Bash(node scripts/deploy.mjs --dry-run*)",
+      "Bash(node scripts/studio-table.mjs*)",
+      "Bash(php -l *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "WebFetch(domain:en.doc.boardgamearena.com)",
+      "WebFetch(domain:doc.studio.boardgamearena.com)",
+      "WebFetch(domain:studio.boardgamearena.com)"
+    ],
+    "ask": [
+      "Bash(node scripts/deploy.mjs --prune*)",
+      "Bash(node scripts/deploy.mjs --all --prune*)",
+      "Bash(git push*)"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.bga-*-playwright/auth.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {"type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-hook.mjs\" pre"}
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {"type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/claude-hook.mjs\" post", "timeout": 120}
+        ]
+      }
+    ]
+  }
+}

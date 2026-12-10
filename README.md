@@ -30,4 +30,12 @@ With Claude Code: copy the repository and ask it to initialise the project (skil
 
 `npm run deploy` builds and uploads the changed files to Studio over SFTP (`scripts/deploy.mjs`, SSH key `~/.ssh/boardgamearena`; see the Deploy section of `CLAUDE.md` for options and overrides). `npm run deploy:watch` uploads on every change.
 
+## Testing on Studio
+
+`npm run studio:login` (once, log in by hand), then `npm run deploy`, `npm run studio:table` (creates and starts a test table) and `npm run studio:test`.
+
+## Claude Code
+
+`.claude/settings.json` allows the routine commands (build, deploy, tests, Studio tables) without prompts and adds hooks (`scripts/claude-hook.mjs`): generated files can't be edited, and every edited TS / SCSS / PHP / JSONC file is checked right away.
+
 bga-base itself is deployed as the Studio project `mygamejj`, so the base can be tested as a (placeholder) game.

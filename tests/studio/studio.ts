@@ -1,4 +1,7 @@
 import {expect, Frame, Page, test} from '@playwright/test';
+import * as fs from 'fs';
+import * as path from 'path';
+import {STATE_DIR} from '../../playwright.config';
 
 /**
  * Helpers for the Studio specs. Found by probing Studio:
@@ -12,9 +15,11 @@ import {expect, Frame, Page, test} from '@playwright/test';
  */
 export const GAME = 'mygamejj';
 
+/** STUDIO_TABLE, or the last table made by `npm run studio:table` (scripts/studio-table.mjs). */
 export function tableId(): number {
-    const id = Number(process.env.STUDIO_TABLE);
-    test.skip(!id, 'Set STUDIO_TABLE=<table id> (a running table on Studio)');
+    const saved = path.join(STATE_DIR, 'table');
+    const id = Number(process.env.STUDIO_TABLE || (fs.existsSync(saved) ? fs.readFileSync(saved, 'utf8').trim() : 0));
+    test.skip(!id, 'Set STUDIO_TABLE=<table id> or run npm run studio:table (a running table on Studio)');
     return id;
 }
 
