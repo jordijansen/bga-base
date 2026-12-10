@@ -1,0 +1,16 @@
+# PHPStan: static analysis of the game code (npm run phpstan). Catches wrong method / property names, wrong argument
+# types, missing imports and undefined variables before deploying to Studio. The cache lives in the system temp dir
+# (outside the project, which is synced to Studio).
+parameters:
+    level: 5
+    # BGA runs PHP 8.4 (Choose1Action / Choose2Action use 8.4's `new X()->method()`); PHPStan parses it on any local PHP
+    phpVersion: 80400
+    paths:
+        - modules/php
+    # the BGA framework (Table, GameState, ItemManager, counters, clienttranslate, bga_rand, ...) as stubs
+    scanFiles:
+        - _ide_helper.php
+    ignoreErrors:
+        # real framework property (locks the globals table early), not in _ide_helper.php
+        - message: '#bSelectGlobalsForUpdate#'
+          reportUnmatched: false

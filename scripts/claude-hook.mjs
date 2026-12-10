@@ -80,6 +80,15 @@ if (mode === 'post') {
         if (!result.ok) {
             fail(`PHP syntax error in ${rel}:\n${result.output}`);
         }
+        // whole modules/php (about 2 s): also catches callers broken by a changed signature
+        if (rel.startsWith('modules/php/') && fs.existsSync(path.join(ROOT, 'vendor/bin/phpstan'))) {
+            const stan = run('vendor/bin/phpstan', ['analyse', '--no-progress', '--error-format=raw', '--memory-limit=1G']);
+            if (!stan.ok) {
+                const errors = stan.output.split('\n').filter(line => line && !line.startsWith('Note:'))
+                    .map(line => line.replace(ROOT + '/', '')).join('\n');
+                fail(`PHPStan found errors after editing ${rel}:\n${errors.slice(-3000)}`);
+            }
+        }
     } else if (rel.endsWith('.jsonc')) {
         const ts = (await import(path.join(ROOT, 'node_modules/typescript/lib/typescript.js'))).default;
         const parsed = ts.parseConfigFileTextToJson(rel, fs.readFileSync(path.join(ROOT, rel), 'utf8'));

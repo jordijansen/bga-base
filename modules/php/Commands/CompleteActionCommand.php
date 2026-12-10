@@ -7,9 +7,9 @@ use Bga\Games\mygamejj\Game;
 
 class CompleteActionCommand extends BaseCommand
 {
-    private string $actionId;
+    private int $actionId;
 
-    public function __construct(string $actionId)
+    public function __construct(int $actionId)
     {
         $this->actionId = $actionId;
     }

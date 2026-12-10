@@ -10,6 +10,8 @@
       "watch:scss": "sass --watch src/scss/Game.scss mygamejj.css",
       "watch": "npm run watch:ts && npm run watch:scss",
       "build": "npm run build:ts && npm run build:scss",
+      "phpstan": "vendor/bin/phpstan analyse --no-progress --memory-limit=1G",
+      "check": "npm run build && npx tsc --noEmit && npm run phpstan && sh tests/run.sh",
       "deploy": "npm run build && node scripts/deploy.mjs",
       "deploy:watch": "node scripts/deploy.mjs --watch",
       "studio:login": "playwright test --project=login",

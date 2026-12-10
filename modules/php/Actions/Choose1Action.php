@@ -16,7 +16,6 @@ class Choose1Action extends Action implements JsonSerializable
 {
     public array $actionIds;
     public ?string $customMessage = null;
-    private bool $mayChooseNone = false;
 
     public function __construct(int $playerId, array $actionIds, ?string $customMessage = null)
     {

@@ -59,7 +59,7 @@ class PlayerPerformAction extends GameState
     #[PossibleAction]
     public function actPerformAction(#[JsonParam(associative: false)] ?object $input, int $activePlayerId, array $args) {
         /**
-         * @var $action Action
+         * @var Action $action
          */
         $action = $args['action'];
 

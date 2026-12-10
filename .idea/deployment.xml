@@ -11,6 +11,7 @@
           </mappings>
           <excludedPaths>
             <excludedPath local="true" path="$PROJECT_DIR$/node_modules" />
+            <excludedPath local="true" path="$PROJECT_DIR$/vendor" />
             <excludedPath local="true" path="$PROJECT_DIR$/misc" />
             <excludedPath local="true" path="$PROJECT_DIR$/scripts" />
             <excludedPath local="true" path="$PROJECT_DIR$/.claude" />

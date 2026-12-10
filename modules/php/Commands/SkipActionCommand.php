@@ -7,12 +7,9 @@ use Bga\Games\mygamejj\Game;
 
 class SkipActionCommand extends BaseCommand
 {
-    private string $actionId;
+    private int $actionId;
 
-    /**
-     * @param int $playerId
-     */
-    public function __construct(string $actionId)
+    public function __construct(int $actionId)
     {
         $this->actionId = $actionId;
     }

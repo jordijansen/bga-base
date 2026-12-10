@@ -98,6 +98,6 @@ test('take a card, then undo', async ({page}) => {
 
 ## D. Done checklist for a feature
 
-- [ ] `npm run build`, `npx tsc --noEmit`, `sh tests/run.sh` pass.
+- [ ] `npm run check` passes (build, `tsc --noEmit`, PHPStan, PHP tests).
 - [ ] Rules covered by a local test; a debug helper to reach the situation.
 - [ ] On Studio: play it, Undo, Restart, reload mid-step, a zombie player, a spectator view, the log texts.

@@ -20,6 +20,7 @@ trait SetupTrait
         $gameinfos = $this->getGameinfos();
         $default_colors = $gameinfos['player_colors'];
 
+        $query_values = [];
         foreach ($players as $player_id => $player) {
             $query_values[] = vsprintf("(%s, '%s', '%s')", [
                 $player_id,

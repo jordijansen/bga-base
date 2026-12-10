@@ -5,6 +5,8 @@
 !/.idea/deployment.xml
 .DS_Store
 /node_modules/
+# Composer dev tools (PHPStan): install with `composer install`
+/vendor/
 __pycache__/
 # personal Claude Code settings (.claude/settings.json is shared)
 /.claude/settings.local.json

@@ -38,7 +38,7 @@ class ChangeActivePlayerAction extends Action implements JsonSerializable
     public function getActionDescriptionArgs(): array
     {
         return [
-            'player_name' => Game::$instance->getPlayerName($this->newPlayerId)
+            'player_name' => Game::$instance->getPlayerNameById($this->newPlayerId)
         ];
     }
 

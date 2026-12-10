@@ -39,7 +39,7 @@ Options: "Yes, port it to bga-base" / "No, game only" / "Later (note it)". Never
 5. Verify in the base:
    ```bash
    cd /Users/jordijansen/work/bga/bga-base
-   npm run build && npx tsc --noEmit && sh tests/run.sh
+   npm run check
    npm run deploy   # the base is the Studio project mygamejj: check the change runs there
    grep -rnE '<game name>|<GameType>|<prefix>-' --exclude-dir=node_modules --exclude-dir=.git . # no game names leaked
    ```

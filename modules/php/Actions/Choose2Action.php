@@ -17,7 +17,7 @@ class Choose2Action extends Action implements JsonSerializable
     public array $actionIds;
     public ?string $customMessage = null;
 
-    public function __construct(int $playerId, array $actionIds, string $customMessage = null)
+    public function __construct(int $playerId, array $actionIds, ?string $customMessage = null)
     {
         parent::__construct($playerId);
         $this->actionIds = $actionIds;
@@ -97,7 +97,7 @@ class Choose2Action extends Action implements JsonSerializable
                 throw new BgaVisibleSystemException('Grow option not allowed!');
             }
         } else if (property_exists($input, 'skip')) {
-            if (!$this->ca) {
+            if (!$this->canSkip()) {
                 throw new BgaVisibleSystemException('May not skip!');
             }
         } else {

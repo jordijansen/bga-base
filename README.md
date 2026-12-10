@@ -23,7 +23,7 @@ With Claude Code: copy the repository and ask it to initialise the project (skil
    rm -f mygamejj.css
    ```
 3. Fill in `gameinfos.jsonc` (publisher, BGG ids, players, colours) and the Project section of `CLAUDE.md`.
-4. `npm install --include=dev && npm run build && sh tests/run.sh`
+4. `npm install --include=dev && composer install && npm run check` (build, type-check, PHPStan, PHP tests)
 5. Deploy to Studio: `npm run deploy` (first time: `node scripts/deploy.mjs --all --prune`, which also removes the Studio template files). IntelliJ users get the deployment mapping from `.idea/deployment.xml` (needs an IDE-level SFTP server named `bga`).
 
 ## Deploy
@@ -36,6 +36,6 @@ With Claude Code: copy the repository and ask it to initialise the project (skil
 
 ## Claude Code
 
-`.claude/settings.json` allows the routine commands (build, deploy, tests, Studio tables) without prompts and adds hooks (`scripts/claude-hook.mjs`): generated files can't be edited, and every edited TS / SCSS / PHP / JSONC file is checked right away.
+`.claude/settings.json` allows the routine commands (build, deploy, tests, Studio tables) without prompts and adds hooks (`scripts/claude-hook.mjs`): generated files can't be edited, and every edited TS / SCSS / PHP / JSONC file is checked right away (PHP edits also run PHPStan, `phpstan.neon`, with the BGA framework stubs from `_ide_helper.php`).
 
 bga-base itself is deployed as the Studio project `mygamejj`, so the base can be tested as a (placeholder) game.

@@ -50,7 +50,7 @@ class PerformActionsStart extends GameState
                 if (sizeof($actions) === 1) {
                     // IF THERE IS ONLY 1 ACTION WE SOMETIMES CAN IMMEDIATELY ENTER IT
                     /**
-                     * @var $action Action
+                     * @var Action $action
                      */
                     $action = current($actions);
                     if (!$action->isDisabled() && $action->needsInput()) {

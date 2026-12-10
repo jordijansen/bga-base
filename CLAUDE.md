@@ -33,8 +33,8 @@ npm run watch:scss   # sass watch mode
 
 ## Claude Code setup (`.claude/settings.json`)
 
-- **Hooks** (`scripts/claude-hook.mjs`): editing `modules/js/Game.js` or `mygamejj.css` is blocked. After every edit the file is checked: `src/ts` → `build:ts` (TypeScript errors), `src/scss` → `build:scss`, PHP → `php -l` (typed constants stripped for local PHP < 8.3; PHP 8.4-only files skipped), `*.jsonc` → syntax. A failing check is reported back: fix it before continuing.
-- **Permissions**: build, deploy (changed files), local tests, type-check, Studio specs / tables, read-only git and the BGA docs run without asking. `deploy --prune` and `git push` always ask. `~/.ssh` and the Studio session file can't be read.
+- **Hooks** (`scripts/claude-hook.mjs`): editing `modules/js/Game.js` or `mygamejj.css` is blocked. After every edit the file is checked: `src/ts` → `build:ts` (TypeScript errors), `src/scss` → `build:scss`, PHP → `php -l` (typed constants stripped for local PHP < 8.3; PHP 8.4-only files skipped) and, for `modules/php`, PHPStan on the whole PHP code (about 2 s, so broken callers of a changed method are caught too), `*.jsonc` → syntax. A failing check is reported back: fix it before continuing.
+- **Permissions**: build, `npm run check` / `phpstan`, `composer install`, deploy (changed files), local tests, type-check, Studio specs / tables, read-only git and the BGA docs run without asking. `deploy --prune` and `git push` always ask. `~/.ssh` and the Studio session file can't be read.
 - Personal overrides go into `.claude/settings.local.json` (not committed).
 
 ## Deploy (to BGA Studio)
@@ -48,10 +48,12 @@ node scripts/deploy.mjs --prune        # also delete remote files that don't exi
 ```
 
 - `scripts/deploy.mjs` uses the system `sftp` (Studio has no rsync) with the SSH key `~/.ssh/boardgamearena`, to `<user>@1.studio.boardgamearena.com:2022`, folder = `package.json` `name`. Override with `~/.bga-studio.json` (`{"user", "host", "port", "key"}`) or `BGA_SFTP_USER` / `BGA_SFTP_HOST` / `BGA_SFTP_PORT` / `BGA_SFTP_KEY` / `BGA_GAME`.
-- It keeps a sha1 manifest of what it uploaded in `~/.bga-deploy/<game>.json` (outside the project) and deletes remote files it uploaded before that no longer exist locally. Not uploaded: `node_modules`, `.git`, `.idea`, `.claude`, `misc`, `scripts`, `_ide_helper.php` and `bga-framework.d.ts` (Studio manages those two, read-only).
+- It keeps a sha1 manifest of what it uploaded in `~/.bga-deploy/<game>.json` (outside the project) and deletes remote files it uploaded before that no longer exist locally. Not uploaded: `node_modules`, `vendor`, `.git`, `.idea`, `.claude`, `misc`, `scripts`, `composer.json` / `composer.lock` / `phpstan.neon`, `_ide_helper.php` and `bga-framework.d.ts` (Studio manages those two, read-only).
 - Deploy after every change that should be checked on Studio, before running the Studio specs.
 - IntelliJ alternative: `.idea/deployment.xml` (committed) maps the project to `/mygamejj/` on the IDE-level SFTP server named **`bga`** (Settings → Build, Execution, Deployment → Deployment; set it up once per IDE with the key above) with automatic upload. Use either IntelliJ or the script; both upload the same files.
-- The shell may have `NODE_ENV=production`: install with `npm install --include=dev`.
+- The shell may have `NODE_ENV=production`: install with `npm install --include=dev`. PHP dev tools: `composer install` (PHPStan into `vendor/`, git-ignored).
+- **`npm run check`** runs every local check: build, `tsc --noEmit`, PHPStan, PHP tests. Run it before deploying and before calling something done.
+- **PHPStan** (`npm run phpstan`, config `phpstan.neon`): level 5 on `modules/php`, analysed as PHP 8.4 (BGA's version, so the 8.4 syntax in `Choose1Action` / `Choose2Action` is checked too, whatever the local PHP), with the BGA framework stubs from `_ide_helper.php`. It catches wrong method / property names, argument types, missing `use` imports and undefined variables before Studio does. Fix the code rather than ignoring errors; when a framework member is missing from the stubs (e.g. `bSelectGlobalsForUpdate`), add a narrow `ignoreErrors` entry with a comment.
 - Local tests: `sh tests/run.sh` runs every `tests/*Test.php`. They cover rule logic that doesn't touch the database (pure `Objects/*Rules` classes, `Utils/*`); `tests/bootstrap.php` stubs the framework parts they need and provides `check($name, $actual, $expected)`. Add tests for new rule logic there. Managers, actions and gameplay can only be tested on BGA Studio. To check TS, use `npx tsc --noEmit` or run the build.
 - Local PHP may be older than 8.3, which can't parse typed class constants (`const int X`). To lint, copy `modules/php` to a temp dir, strip the constant types, then `php -l` (`tests/run.sh` does this). `Actions/Choose1Action.php` / `Choose2Action.php` use PHP 8.4's `new X()->method()` and don't lint locally; that's expected.
 - Debug helpers live in `modules/php/Traits/DebugTrait.php` as `debug_*` methods, called from the BGA Studio chat or debug panel: `debug_finalScoring()`, `debug_playZombieMoves(moves)` (plays N zombie moves, or until the game ends; used by the engine spec). Add one for every situation that is hard to reach.
@@ -134,4 +136,4 @@ Step-by-step recipes with templates for the repeating patterns. Use them instead
 2. Add an Action in `Actions/Game/` that validates input in `do()`, issues the commands, then calls `parent::do($input)`. Pure rules go into an `Objects/*Rules` class with a test in `tests/`. Skill `bga-add-action`.
 3. Handle the notification in `NotificationManager.ts`. If the action needs player input, add its UI in `States/PlayerPerformAction.ts`.
 4. Add a zombie move, stats if relevant, and a `debug_*` helper if the situation is hard to reach. Skills `bga-add-option-stat`, `bga-debug-and-test`.
-5. Run `npm run build` and `sh tests/run.sh`.
+5. Run `npm run check` (build, type-check, PHPStan, PHP tests).

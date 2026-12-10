@@ -47,9 +47,16 @@ class ActionManager
         return null;
     }
 
+    /** Stores the current property values of an existing action (UpdateActionCommand). */
+    public function updateAction(Action $action): void
+    {
+        $jsonObject = json_encode(ReflectionUtils::extractAllPropertyValues($action));
+        Game::$instance->DbQuery("UPDATE `action_log` SET `value` = '$jsonObject' WHERE id = " . intval($action->id));
+    }
+
     /**
      * @param $playerId
-     * @return Action[]
+     * @return int[]
      */
     public function getAllActionIdsForPlayer($playerId): array
     {

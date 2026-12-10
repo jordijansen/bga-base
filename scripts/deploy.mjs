@@ -26,8 +26,8 @@ const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry-run');
 
 // never uploaded: tooling, local state, and the files Studio manages itself (read-only there)
-const EXCLUDED_DIRS = new Set(['node_modules', '.git', '.idea', '.claude', 'misc', 'scripts', 'playwright-report', 'test-results', 'high-res-img']);
-const EXCLUDED_FILES = new Set(['.DS_Store', '_ide_helper.php', 'bga-framework.d.ts']);
+const EXCLUDED_DIRS = new Set(['node_modules', 'vendor', '.git', '.idea', '.claude', 'misc', 'scripts', 'playwright-report', 'test-results', 'high-res-img']);
+const EXCLUDED_FILES = new Set(['.DS_Store', '_ide_helper.php', 'bga-framework.d.ts', 'composer.json', 'composer.lock', 'phpstan.neon']);
 
 function readJson(file, fallback) {
     try {
