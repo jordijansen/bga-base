@@ -7,6 +7,8 @@ description: Add a free ("anytime") action the active player can use during thei
 
 Free actions are offered next to the normal step in all three engine states (`PlayerPerformActionStart`, `PlayerPerformAction`, `PlayerPerformActionConfirm`). Using one queues an Action on a **new stack**, which runs first; afterwards the turn continues where it was. The Confirm step is not auto-skipped while a free action is usable.
 
+**Working examples** (placeholder game, verified on Studio by `engine.spec.ts`): `Actions/Game/ExampleBonusAction` (once per turn, auto-resolve, "used" flag via `SetGlobalVariableCommand`) and `Actions/Game/ExampleHandOverAction` (another player acts mid-turn), wired in `FreeActionsTrait` (`canExampleBonus` / `canExampleHandOver`, `actExampleBonus` / `actExampleHandOver`) and `UndoGameState.initFreeActions`. Copy their shape, then delete them.
+
 ## 1. The action itself
 
 Write it as a normal Action (skill `bga-add-action`), e.g. `Actions/Game/ConvertAction.php`, and make it refuse nested free actions:
@@ -19,6 +21,8 @@ public function allowsFreeActions(): bool
 ```
 
 If it is limited ("once per turn"), record the use with a `SetGlobalVariableCommand` in `do()` (undoable) and reset the global at the start of the turn (`PlayerTurnStart`).
+
+If the free action lets **another player act mid-turn** (e.g. "the next player may ..."), follow `ExampleHandOverAction`: on the other player's stacks queue their actions on the newest stack and `ChangeActivePlayerAction(other, turnPlayer)` on an older one, and queue `ChangeActivePlayerAction(turnPlayer, other)` on the turn player's stack. Offer free actions only when `TURN_PLAYER_ID` is the player, so the other player doesn't get them.
 
 ## 2. Availability + endpoint (`States/Traits/FreeActionsTrait.php`)
 

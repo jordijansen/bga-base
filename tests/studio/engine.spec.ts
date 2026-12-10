@@ -1,5 +1,5 @@
 import {expect, Frame, Page, test} from '@playwright/test';
-import {asActivePlayer, debug, expectNoGameErrors, openTable, perform, readState, reload, snapshot, tableId, takeOneStep} from './studio';
+import {asActivePlayer, debug, expectAction, expectNoGameErrors, openTable, perform, readState, reload, snapshot, stateArgs, tableId, takeOneStep} from './studio';
 
 /**
  * Generic action-engine specs (critical paths only; Studio specs are slow): Undo / Restart restore the table, Confirm
@@ -62,6 +62,69 @@ test('Undo and Restart restore the table; Confirm ends the turn', async ({page})
     expect(next.id === 99 || next.activePlayer !== start.activePlayer || next.players.length === 1,
         'the next player (or the end of the game)').toBe(true);
     await expect(now.game.locator('.jj-undo-button'), 'nothing to undo after Confirm').toHaveCount(0);
+    expectNoGameErrors(errors);
+});
+
+/** Score of a player from a fresh reload. */
+async function score(page: Page, playerId: number): Promise<number> {
+    const {data} = await snapshot(page);
+    return Number((data as any).players.find((p: any) => Number(p.id) === playerId).score);
+}
+
+/** Enters the action of the given type from the action choice (PlayerPerformActionStart). */
+async function enterAction(game: Frame, type: string) {
+    const state = await readState(game);
+    expect(state.name, `choose ${type}`).toBe('PlayerPerformActionStart');
+    const {actions} = await stateArgs(game);
+    const action = actions.find((a: any) => a.type === type);
+    expect(action, `${type} is offered`).toBeTruthy();
+    await perform(game, 'actEnterAction', {actionId: action.id});
+}
+
+test('free actions (panel, use, undo) and a hand-over to another player and back', async ({page}) => {
+    const table = tableId();
+    let {game, errors} = await atTurnStart(page);
+    const turnPlayer = (await readState(game)).activePlayer!;
+    test.skip((await readState(game)).players.length < 2, 'The hand-over needs 2 players');
+
+    // the free actions panel: one toggle in the status bar, the free actions in the panel under it
+    await expect(game.locator('.jj-free-actions-toggle'), 'a "Free actions (2)" toggle').toBeVisible();
+    await expect(game.locator('#jj-free-actions button'), 'two free actions in the panel').toHaveCount(2);
+
+    // a free action, then Undo: it is available again
+    const before = await score(page, turnPlayer);
+    game = await asActivePlayer(page, table, await reload(page));
+    await perform(game, 'actExampleBonus');
+    expect(await score(page, turnPlayer), 'the bonus point').toBe(before + 1);
+    game = await asActivePlayer(page, table, await reload(page));
+    expect((await stateArgs(game)).canExampleBonus, 'once per turn').toBe(false);
+    await perform(game, 'actUndoLast');
+    expect(await score(page, turnPlayer), 'Undo takes the bonus back').toBe(before);
+    game = await asActivePlayer(page, table, await reload(page));
+    expect((await stateArgs(game)).canExampleBonus, 'available again after Undo').toBe(true);
+
+    // hand-over: the next player scores, then the turn comes back (ChangeActivePlayerAction both ways)
+    await perform(game, 'actExampleHandOver');
+    await enterAction(game, 'ChangeActivePlayerAction');
+    game = await asActivePlayer(page, table, (await openTable(page, table)).game);
+    const other = (await readState(game)).activePlayer!;
+    expect(other, 'the next player is active').not.toBe(turnPlayer);
+    await expectAction(game, 'ExampleAction');
+    expect((await stateArgs(game)).canExampleBonus, 'no free actions on another player\'s turn').toBe(false);
+    const otherBefore = await score(page, other);
+    game = await asActivePlayer(page, table, await reload(page));
+    await takeOneStep(game);
+    await enterAction(game, 'ChangeActivePlayerAction');
+    expect(await score(page, other), 'the next player scored').toBeGreaterThan(otherBefore);
+
+    game = await asActivePlayer(page, table, (await openTable(page, table)).game);
+    expect((await readState(game)).activePlayer, 'back to the turn player').toBe(turnPlayer);
+    await expectAction(game, 'ExampleAction');
+
+    // finish the turn
+    await takeOneStep(game);
+    expect((await readState(game)).name).toBe('PlayerPerformActionConfirm');
+    await perform(game, 'actConfirmActions');
     expectNoGameErrors(errors);
 });
 

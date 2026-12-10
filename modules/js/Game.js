@@ -30,8 +30,15 @@ class UndoGameState {
     onLeavingState(args, isCurrentPlayerActive) {
         this.clearFreeActions();
     }
-    /** Adds the game's free-action buttons (class `jj-free-action`), e.g. `if (args.canDoX) this.addActionButton(...)`. */
+    /** Adds the game's free-action buttons (class `jj-free-action`), driven by FreeActionsTrait::getFreeActionArgs. */
     initFreeActions(args) {
+        // placeholder game examples (replace them)
+        if (args.canExampleBonus) {
+            this.addActionButton(_('Bonus: +1 point'), () => this.bga.actions.performAction('actExampleBonus'), { color: 'secondary', classes: 'jj-free-action', id: 'mg-example-bonus' });
+        }
+        if (args.canExampleHandOver) {
+            this.addActionButton(_('Let the next player score'), () => this.bga.actions.performAction('actExampleHandOver'), { color: 'secondary', classes: 'jj-free-action', id: 'mg-example-hand-over' });
+        }
     }
     get freeActionsPanel() {
         let panel = document.getElementById('jj-free-actions');

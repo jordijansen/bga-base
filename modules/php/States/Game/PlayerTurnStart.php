@@ -37,6 +37,8 @@ class PlayerTurnStart extends GameState
         ]);
 
         $this->game->giveExtraTime($activePlayerId);
+        $this->globals->set(Constants::TURN_PLAYER_ID, $activePlayerId);
+        $this->globals->set(Constants::EXAMPLE_BONUS_USED, false);
 
         // replace the ExampleAction with the game's turn action(s)
         Game::$instance->actionManager->addActions(Game::$instance->actionManager->startStack($activePlayerId), $activePlayerId, [

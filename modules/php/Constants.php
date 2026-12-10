@@ -19,7 +19,10 @@ class Constants
     // const string LOCATION_DECK = 'deck';
 
     // GLOBALS
-    // const string LAST_ROUND = 'LAST_ROUND';
+    /** The player whose turn it is (other players can act during it, e.g. after a ChangeActivePlayerAction). */
+    const string TURN_PLAYER_ID = 'TURN_PLAYER_ID';
+    /** Placeholder game: the once-per-turn ExampleBonusAction free action was used. */
+    const string EXAMPLE_BONUS_USED = 'EXAMPLE_BONUS_USED';
 
     /****************************
      * FRAMEWORK
