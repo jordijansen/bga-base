@@ -52,7 +52,7 @@ npx tsc --noEmit
 sh tests/run.sh
 ```
 
-All must pass. Then deploy: the first time with `node scripts/deploy.mjs --dry-run --all --prune` (check the list: `--prune` removes the Studio template files such as `modules/php/States/PlayerTurn.php` and `src-disabled/`; ask the user before running it for real), then `node scripts/deploy.mjs --all --prune`; afterwards `npm run deploy`. The renamed `.idea/deployment.xml` maps the project to `/<game>/` for IntelliJ users. Ask the user to reload the game information in the Studio control panel, then `npm run studio:login` (once per game: the user logs in by hand), `npm run studio:table` and check the printed state (the placeholder turn: `PlayerPerformAction` / `DummyAction`). `npm run studio:login` + `STUDIO_TABLE=<id> npm run studio:test` runs the smoke spec.
+All must pass. Then deploy: the first time with `node scripts/deploy.mjs --dry-run --all --prune` (check the list: `--prune` removes the Studio template files such as `modules/php/States/PlayerTurn.php` and `src-disabled/`; ask the user before running it for real), then `node scripts/deploy.mjs --all --prune`; afterwards `npm run deploy`. The renamed `.idea/deployment.xml` maps the project to `/<game>/` for IntelliJ users. Ask the user to reload the game information in the Studio control panel, then `npm run studio:login` (once per game: the user logs in by hand), `npm run studio:run` (creates a table, runs the smoke and engine specs on the placeholder `ExampleAction` game, stops the table): all must pass. `npm run studio:login` + `STUDIO_TABLE=<id> npm run studio:test` runs the smoke spec.
 
 ## 6. Plan the game
 

@@ -14,7 +14,8 @@
       "deploy:watch": "node scripts/deploy.mjs --watch",
       "studio:login": "playwright test --project=login",
       "studio:test": "playwright test --project=studio",
-      "studio:table": "node scripts/studio-table.mjs create"
+      "studio:table": "node scripts/studio-table.mjs create",
+      "studio:run": "node scripts/studio-table.mjs run"
    },
    "author": "jordijansen",
    "license": "MIT",

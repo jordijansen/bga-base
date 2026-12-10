@@ -61,7 +61,13 @@ function debug_giveCard(int $typeArg, int $playerId = 0)
 
 ## C. Studio spec (Playwright)
 
-Setup once: `npm run studio:login`. Then: `npm run deploy` → `npm run studio:table` (a fresh, started table; its id is saved) → `npm run studio:test` (`STUDIO_TABLE=<id>` overrides the saved table). Make a new table for specs that change the table, and after setup changes (setup only runs on new tables). Helpers in `tests/studio/studio.ts`: `openTable`, `reload`, `readState`, `stateArgs`, `perform`, `performInput`, `debug`, `asActivePlayer`, `expectAction`, `snapshot`, `expectNoGameErrors`.
+**Only write Studio specs for critical paths**: each one takes 15-45 s on Studio. The generic `engine.spec.ts` already covers Undo / Restart / reload / Confirm / zombie to the end; per game add specs only for the critical turn flows and the final scoring. Rules and edge cases belong in local PHP tests (A).
+
+Setup once: `npm run studio:login`. Then `npm run deploy` → `npm run studio:run` (fresh table, all specs, then **Express STOP**: no test table stays open; `npm run studio:run -- tests/studio/<file>.spec.ts` for one file). When creating tables by hand (`npm run studio:table`), stop them afterwards: `node scripts/studio-table.mjs stop <table>`.
+
+Helpers in `tests/studio/studio.ts`: `openTable`, `reload`, `readState`, `stateArgs`, `perform`, `performInput`, `debug`, `asActivePlayer` (express switch to the active player), `saveCheckpoint` / `loadCheckpoint` (Studio's Save 1-3 / Load 1-3 buttons: set a situation up once, return to it between tests), `takeOneStep` (game-specific: one undoable choice, used by the engine spec), `expectAction`, `snapshot`, `expectNoGameErrors`.
+
+**Server errors**: a PHP exception during `perform` / `performInput` / `debug` throws `[server] <action>: <exception>: <message>` with the game's stack frames, and `expectNoGameErrors` fails on them. Start debugging from that message (file and line in the game's code).
 
 ```ts
 import {expect, test} from '@playwright/test';
@@ -87,7 +93,8 @@ test('take a card, then undo', async ({page}) => {
 - Extend `snapshot()` in `studio.ts` with the game's gamedatas (items with location, counters), so undo specs compare everything.
 - Every spec skips without a table (`STUDIO_TABLE` or a saved `npm run studio:table`); say in the header comment if it changes the table.
 - Type-check specs: `npx tsc --noEmit --ignoreConfig --module es2022 --moduleResolution bundler --target es2022 --skipLibCheck --types node tests/studio/*.ts playwright.config.ts`.
-- Typical specs per game: undo (Undo / Restart per step), reload at each step of a turn, zombie (debug helper that plays zombie moves), scoring with live scoring.
+- When replacing `ExampleAction`: add the game's first turn step to `takeOneStep`, so `engine.spec.ts` keeps working; extend `snapshot()` with the game's data.
+- Long setups: reach the situation with debug helpers, `saveCheckpoint(page, 1)`, then `loadCheckpoint(page, 1)` at the start of each test that needs it.
 
 ## D. Done checklist for a feature
 

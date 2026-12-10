@@ -6,6 +6,8 @@
       "Bash(npm run build:scss)",
       "Bash(npm run deploy)",
       "Bash(npm run studio:test*)",
+      "Bash(npm run studio:run*)",
+      "Bash(npm run studio:table)",
       "Bash(STUDIO_TABLE=* npm run studio:test*)",
       "Bash(npx tsc --noEmit*)",
       "Bash(sh tests/run.sh)",

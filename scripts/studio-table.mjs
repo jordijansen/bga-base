@@ -2,9 +2,12 @@
 /**
  * Creates and starts a BGA Studio table for the Studio specs, with the saved login session (npm run studio:login).
  *
+ *   node scripts/studio-table.mjs run [args]     create + start a table, run the Studio specs on it, Express STOP it
+ *                                                (npm run studio:run; args go to playwright, e.g. a spec file)
  *   node scripts/studio-table.mjs create         create a table, Express start it, print its id (+ players and state)
  *   node scripts/studio-table.mjs start <table>  Express start an existing (not started) table
  *   node scripts/studio-table.mjs info <table>   print the players and current state of a table
+ *   node scripts/studio-table.mjs stop <table>   Express STOP a table (in-game menu, top right) when done with it
  *
  * Then: STUDIO_TABLE=<id> npm run studio:test
  *
@@ -14,6 +17,7 @@
  * BGA_AUTH (session file; default ~/.bga-<game>-playwright/auth.json), HEADED=1 (show the browser).
  */
 import {chromium} from '@playwright/test';
+import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -83,7 +87,16 @@ async function start(table) {
     await page.waitForURL(new RegExp(`/(tableview|1/${GAME})`), {timeout: 90_000}).catch(() => {});
 }
 
-async function info(table) {
+/** Express STOP (in-game menu, top right): ends the table so it doesn't stay open on Studio. */
+async function stop(table) {
+    const frame = await gameFrame(table);
+    await frame.locator('#ingame_menu_wheel').click();
+    await frame.locator('#ingame_menu_expresstop').waitFor({state: 'visible', timeout: 10_000});
+    await frame.locator('#ingame_menu_expresstop').click();
+    await page.waitForURL(/\/table\?table=/, {timeout: 60_000}).catch(() => {});
+}
+
+async function gameFrame(table) {
     await page.goto(`${BASE}/1/${GAME}?table=${table}`, {waitUntil: 'domcontentloaded'});
     const deadline = Date.now() + 90_000;
     let frame = null;
@@ -95,6 +108,11 @@ async function info(table) {
         }
     }
     await frame.waitForFunction(() => (window).gameui?.gamedatas?.gamestate !== undefined, null, {timeout: 90_000});
+    return frame;
+}
+
+async function info(table) {
+    const frame = await gameFrame(table);
     return frame.evaluate(() => {
         const g = (window).gameui;
         return {
@@ -108,6 +126,24 @@ async function info(table) {
 
 try {
     let table = Number(tableArg);
+    if (command === 'stop' && table) {
+        await stop(table);
+        console.log(`Stopped table ${table}`);
+        process.exit(0);
+    }
+    if (command === 'run') {
+        // create a table, run the Studio specs on it, always stop it afterwards
+        table = await create();
+        console.error(`Created table ${table}, starting it ...`);
+        await start(table);
+        fs.writeFileSync(path.join(STATE_DIR, 'table'), String(table));
+        const extra = process.argv.slice(3);
+        const result = spawnSync('npx', ['playwright', 'test', '--project=studio', ...extra],
+            {cwd: ROOT, stdio: 'inherit', env: {...process.env, STUDIO_TABLE: String(table)}});
+        await stop(table);
+        console.error(`Stopped table ${table}`);
+        process.exit(result.status ?? 1);
+    }
     if (command === 'create') {
         table = await create();
         console.error(`Created table ${table}, starting it ...`);
@@ -115,7 +151,7 @@ try {
     } else if (command === 'start' && table) {
         await start(table);
     } else if (command !== 'info' || !table) {
-        console.error('Usage: node scripts/studio-table.mjs create | start <table> | info <table>');
+        console.error('Usage: node scripts/studio-table.mjs run [playwright args] | create | start <table> | info <table> | stop <table>');
         process.exit(1);
     }
     const result = {table, url: `${BASE}/1/${GAME}?table=${table}`, ...(await info(table))};

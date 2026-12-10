@@ -6,7 +6,7 @@ namespace Bga\Games\mygamejj\States\Game;
 
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
-use Bga\Games\mygamejj\Actions\DummyAction;
+use Bga\Games\mygamejj\Actions\Game\ExampleAction;
 use Bga\Games\mygamejj\Constants;
 use Bga\Games\mygamejj\Game;
 use Bga\Games\mygamejj\States\PerformActionsStart;
@@ -38,9 +38,9 @@ class PlayerTurnStart extends GameState
 
         $this->game->giveExtraTime($activePlayerId);
 
-        // replace the DummyAction with the game's turn action(s)
+        // replace the ExampleAction with the game's turn action(s)
         Game::$instance->actionManager->addActions(Game::$instance->actionManager->startStack($activePlayerId), $activePlayerId, [
-            new DummyAction($activePlayerId),
+            new ExampleAction($activePlayerId),
         ]);
 
         $this->globals->set(Constants::STATE_AFTER_PLAYER_ACTIONS, Constants::ST_PLAYER_TURN_NEXT);

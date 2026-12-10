@@ -25,6 +25,9 @@ export class PlayerPerformAction extends UndoGameState {
                 case 'DummyAction':
                     this.initChoose1Action(args);
                     break;
+                case 'ExampleAction':
+                    this.initExampleAction(args.action.actionArgs);
+                    break;
             }
 
             if (args.action.canSkip) {
@@ -41,6 +44,15 @@ export class PlayerPerformAction extends UndoGameState {
             fn();
             previous?.();
         };
+    }
+
+    /** Placeholder game (replace): one button per option. Real actions select things on the table instead. */
+    private initExampleAction(actionArgs: { points: number[] }) {
+        for (const points of actionArgs.points) {
+            this.addActionButton(this.bga.gameui.format_string_recursive(_('Score ${points}'), {points}),
+                () => this.bga.actions.performAction('actPerformAction', {input: JSON.stringify({points})}),
+                {id: `mg-example-${points}`});
+        }
     }
 
     private initChoose1Action(args: { action: Action }) {

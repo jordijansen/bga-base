@@ -174,6 +174,9 @@ class PlayerPerformAction extends UndoGameState {
                 case 'DummyAction':
                     this.initChoose1Action(args);
                     break;
+                case 'ExampleAction':
+                    this.initExampleAction(args.action.actionArgs);
+                    break;
             }
             if (args.action.canSkip) {
                 this.addActionButton(_('Skip'), () => this.bga.actions.performAction('actSkipAction', { actionId: args.action.id }), { color: 'secondary', classes: 'jj-skip-button' });
@@ -187,6 +190,12 @@ class PlayerPerformAction extends UndoGameState {
             fn();
             previous?.();
         };
+    }
+    /** Placeholder game (replace): one button per option. Real actions select things on the table instead. */
+    initExampleAction(actionArgs) {
+        for (const points of actionArgs.points) {
+            this.addActionButton(this.bga.gameui.format_string_recursive(_('Score ${points}'), { points }), () => this.bga.actions.performAction('actPerformAction', { input: JSON.stringify({ points }) }), { id: `mg-example-${points}` });
+        }
     }
     initChoose1Action(args) {
         let lastButton = null;

@@ -32,7 +32,7 @@ With Claude Code: copy the repository and ask it to initialise the project (skil
 
 ## Testing on Studio
 
-`npm run studio:login` (once, log in by hand), then `npm run deploy`, `npm run studio:table` (creates and starts a test table) and `npm run studio:test`.
+`npm run studio:login` (once, log in by hand), then `npm run deploy` and `npm run studio:run`: creates a fresh table, runs the specs (smoke + generic engine: undo, restart, reload, confirm, zombie to the end) and Express STOPs the table. PHP exceptions show up in the test output with the game's stack frames.
 
 ## Claude Code
 

@@ -31,10 +31,11 @@ trait UtilsTrait
      */
     public function getScoreObject(): array
     {
+        // placeholder game: the points scored with ExampleAction (replace with the game's categories)
         $result = [];
         foreach ($this->getPlayerIds() as $playerId) {
             $result[(int)$playerId] = [
-                'Total' => 0,
+                'Total' => $this->bga->playerScore->get((int)$playerId),
                 'Aux' => 0,
             ];
         }
@@ -46,9 +47,10 @@ trait UtilsTrait
         return $this->getPlayersNumber() === 1;
     }
 
+    /** Placeholder game: ends after 3 turns per player (replace with the game's end trigger). */
     public function isGameEnd(): bool
     {
-        return false;
+        return min($this->playerStats->getAll('turns')) >= 3;
     }
 
     //////////////////////////////////////////////////////////////////////////////
