@@ -155,3 +155,4 @@ Non-trivial rules (what is legal, how much it gives) go into a database-free cla
 - [ ] Client branch in `PlayerPerformAction.ts`, cleanup in `addExit`.
 - [ ] `npm run check`; on Studio: do it, Undo, Restart, reload mid-step, zombie (quit a test player).
 - [ ] Reviewed by the `bga-code-reviewer` subagent; blocking findings fixed.
+- [ ] Committed (one commit for the action, its commands, client UI and rebuilt `modules/js/Game.js`; see "Git and commits" in `CLAUDE.md`).

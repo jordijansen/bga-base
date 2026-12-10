@@ -53,6 +53,8 @@ npm run check      # build, tsc --noEmit, PHPStan, PHP tests
 
 All must pass. Then deploy: the first time with `node scripts/deploy.mjs --dry-run --all --prune` (check the list: `--prune` removes the Studio template files such as `modules/php/States/PlayerTurn.php` and `src-disabled/`; ask the user before running it for real), then `node scripts/deploy.mjs --all --prune`; afterwards `npm run deploy`. The renamed `.idea/deployment.xml` maps the project to `/<game>/` for IntelliJ users. Ask the user to reload the game information in the Studio control panel, then `npm run studio:login` (once per game: the user logs in by hand), `npm run studio:run` (creates a table, runs the smoke and engine specs on the placeholder `ExampleAction` game, stops the table): all must pass. `npm run studio:login` + `STUDIO_TABLE=<id> npm run studio:test` runs the smoke spec.
 
+Then commit the init as one commit (`Init <Game> from bga-base <commit>`): the renamed files, `gameinfos.jsonc`, `CLAUDE.md`, the rebuilt `modules/js/Game.js` and `<game>.css`. Ask before the first push to the game's GitHub repo.
+
 ## 6. Plan the game
 
 Follow skill `bga-plan-from-rulebook` (rulebook extraction, `misc/rulebook.md`, open questions, plan). Art: skill `bga-assets`. Make a plan in `CLAUDE.md` (phases with `[ ]` / `[x]` status): components (skill `bga-add-game-items`), setup, game flow states (`bga-add-state`), actions and commands per turn step (`bga-add-action`, `bga-add-command`), free actions (`bga-add-free-action`), scoring + score sheet, options / stats (`bga-add-option-stat`), debug helpers and tests (`bga-debug-and-test`), zombie moves. End each phase with the `bga-code-reviewer` and `bga-rules-reviewer` subagents.

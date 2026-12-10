@@ -11,6 +11,16 @@ This is a Board Game Arena (BGA) Studio version of **My Game** (<publisher>, <n>
 - **Special rulings: `misc/SpecialRulings.md`**. Every rule question the rulebook leaves open, with the answer and its source (Developer / Publisher / BGG). The code follows them; they win over `misc/rulebook.md`. Record each new ruling there (next `R<n>`), and reference it in code comments / tests where it matters (`// SpecialRulings R3`). Format: skill `bga-plan-from-rulebook`.
 - `misc/` is not deployed (rules summaries, sprite indexes, build tools). `img/` is git-ignored (`/img/*` in `.gitignore`), but deployed to Studio like every other project file (see Deploy).
 
+## Git and commits
+
+- **Commit every finished unit of work yourself**: a plan step (or a verified part of it), a feature, a bug fix, a refactor, a docs / skills change. "Finished" = `npm run check` passes and the `bga-code-reviewer` has no blocking findings (for docs-only changes: proofread). Never end a session with finished work left uncommitted; if a step is half done, say so and leave it uncommitted, or commit a stable part that passes the checks.
+- **One logical change per commit.** Don't mix unrelated changes (e.g. a feature and an unrelated fix, or game code and a bga-base port): stage by path (`git add <files>`), or `git add -p` for files with both. Check `git status` for new files that belong to the change (untracked files are easy to forget).
+- **Generated files go with their source**: `modules/js/Game.js` and `mygamejj.css` are tracked; rebuild (`npm run build`) and commit them in the same commit as the `src/ts` / `src/scss` change.
+- **Message**: a short imperative subject (≤ 72 chars, e.g. `Market: buy and discard actions`, `Fix undo of skipped actions`), a blank line, then a bullet list of what changed and why (decisions, new debug helpers). Reference the plan step (`P3`), rulings (`SpecialRulings R4`) and bug ids (`#261183`) where relevant.
+- **Never commit** secrets or local state (`~/.bga-*`, `auth.json`, `.claude/settings.local.json`), `node_modules/`, `vendor/`, `img/` (git-ignored, deployed separately).
+- **Push** only when the user asks or approves (`git push` always asks). Don't amend or rewrite commits that are already pushed; don't force-push.
+- **bga-base ports** are committed separately in the bga-base repo (skill `bga-port-to-base`), never in the game's commit.
+
 ## Game repo or bga-base?
 
 This game is built on **bga-base** (`/Users/jordijansen/work/bga/bga-base`, the shared framework every new BGA game starts from). Started from bga-base commit: `<commit>`.
@@ -155,3 +165,4 @@ Run `bga-code-reviewer` at the end of every feature (step 6 below). Record the u
 4. Add a zombie move, stats if relevant, and a `debug_*` helper if the situation is hard to reach. Skills `bga-add-option-stat`, `bga-debug-and-test`.
 5. Run `npm run check` (build, type-check, PHPStan, PHP tests).
 6. Review with the `bga-code-reviewer` subagent (and `bga-rules-reviewer` for rule-heavy changes); fix the blocking findings.
+7. Commit it (see Git and commits), and mark the plan step in `## Plan`.

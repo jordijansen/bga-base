@@ -122,4 +122,4 @@ Done when:
 
 ## 4. Hand-off
 
-Tell the user: the rulebook summary, the open questions and their rulings in `misc/SpecialRulings.md`, and the plan; ask for approval of the plan before starting P1.
+Tell the user: the rulebook summary, the open questions and their rulings in `misc/SpecialRulings.md`, and the plan; ask for approval of the plan before starting P1. Once approved, commit the rules docs and the plan (`misc/rulebook*.md`, `misc/rulebook-raw.txt`, `misc/SpecialRulings.md`, data files, `CLAUDE.md`) as one commit, e.g. `Rules summary, rulings and plan`. Page images in `misc/previews/` are fine to commit when small; otherwise git-ignore them.

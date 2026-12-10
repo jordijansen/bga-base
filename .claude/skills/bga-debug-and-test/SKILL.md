@@ -102,3 +102,4 @@ test('take a card, then undo', async ({page}) => {
 - [ ] Rules covered by a local test; a debug helper to reach the situation.
 - [ ] On Studio: play it, Undo, Restart, reload mid-step, a zombie player, a spectator view, the log texts.
 - [ ] Reviewed by the `bga-code-reviewer` subagent (and `bga-rules-reviewer` for rule changes); blocking findings fixed.
+- [ ] Committed as one logical change (see "Git and commits" in `CLAUDE.md`); plan step marked.

@@ -23,6 +23,8 @@
       "Bash(git diff*)",
       "Bash(git log*)",
       "Bash(git show*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
       "WebFetch(domain:en.doc.boardgamearena.com)",
       "WebFetch(domain:doc.studio.boardgamearena.com)",
       "WebFetch(domain:studio.boardgamearena.com)"

@@ -43,7 +43,7 @@ Options: "Yes, port it to bga-base" / "No, game only" / "Later (note it)". Never
    npm run deploy   # the base is the Studio project mygamejj: check the change runs there
    grep -rnE '<game name>|<GameType>|<prefix>-' --exclude-dir=node_modules --exclude-dir=.git . # no game names leaked
    ```
-6. Commit in the base with a message naming the source game (`Engine: fix undo of skipped actions (from Shallow Sea)`), only if the user wants commits; otherwise leave it staged and say so.
+6. Commit in the base (`git -C /Users/jordijansen/work/bga/bga-base ...`) as its own commit, with a message naming the source game (`Engine: fix undo of skipped actions (from Shallow Sea)`); commit the game's side separately in the game repo. Ask before pushing the base.
 7. Tell the user which other games are affected (games are siblings in `/Users/jordijansen/work/bga/`; a quick `grep` for the same code shows which still have the old version). Don't change other games unless asked.
 
 ## 4. The other direction
