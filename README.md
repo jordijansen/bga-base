@@ -8,6 +8,7 @@ It contains the generic parts only:
 - local PHP tests (`tests/run.sh`) and Playwright specs for BGA Studio (`tests/studio`)
 - `CLAUDE.md` describing the architecture and conventions for the coding agent
 - Claude Code skills (`.claude/skills/`) for the repeating patterns: `bga-init-project`, `bga-add-game-items`, `bga-add-state`, `bga-add-action`, `bga-add-command`, `bga-add-free-action`, `bga-add-option-stat`, `bga-debug-and-test`, `bga-port-to-base`
+- read-only review subagents (`.claude/agents/`): `bga-code-reviewer` (diff against the engine rules: Commands, undo, zombie, i18n, private data) and `bga-rules-reviewer` (code against `misc/rulebook.md`)
 - a rule in `CLAUDE.md` that makes Claude Code ask, for every generic change made while implementing a game, whether it should also go into bga-base (never changed without confirmation)
 
 ## Starting a new game

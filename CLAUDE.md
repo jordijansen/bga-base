@@ -131,6 +131,17 @@ Step-by-step recipes with templates for the repeating patterns. Use them instead
 | `bga-debug-and-test` | `debug_*` helpers, local PHP tests, Playwright Studio specs, the done checklist |
 | `bga-port-to-base` | A change in a game looks generic: decide game vs. base, ask the user, port it to bga-base (or pull base updates into a game) |
 
+## Review subagents (`.claude/agents/`)
+
+Read-only reviewers that return findings; the main conversation fixes them (or asks the user).
+
+| Agent | When |
+|---|---|
+| `bga-code-reviewer` | After implementing an action, command, state or feature, before calling it done: checks the diff against the engine rules (Commands for every change, undo, zombie, i18n, private data, notification handlers, conventions) and runs `npm run check`; flags bga-base candidates |
+| `bga-rules-reviewer` | After a phase / action / scoring rule, and before a release: compares the code with `misc/rulebook.md` and reports wrong, missing, unclear and untested rules |
+
+Run `bga-code-reviewer` at the end of every feature (step 6 below). Record the user's answers to "unclear" rules under rules decisions in `CLAUDE.md`.
+
 ## Adding a new game mechanic (typical flow)
 
 1. Add a Command in `Commands/Game/` with `do`/`undo` and a notification (store the old state in the constructor and notify in both directions, so undo updates the client too). Skill `bga-add-command`.
@@ -138,3 +149,4 @@ Step-by-step recipes with templates for the repeating patterns. Use them instead
 3. Handle the notification in `NotificationManager.ts`. If the action needs player input, add its UI in `States/PlayerPerformAction.ts`.
 4. Add a zombie move, stats if relevant, and a `debug_*` helper if the situation is hard to reach. Skills `bga-add-option-stat`, `bga-debug-and-test`.
 5. Run `npm run check` (build, type-check, PHPStan, PHP tests).
+6. Review with the `bga-code-reviewer` subagent (and `bga-rules-reviewer` for rule-heavy changes); fix the blocking findings.

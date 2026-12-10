@@ -55,4 +55,4 @@ All must pass. Then deploy: the first time with `node scripts/deploy.mjs --dry-r
 
 ## 6. Plan the game
 
-Make a plan in `CLAUDE.md` (phases with `[ ]` / `[x]` status): components (skill `bga-add-game-items`), setup, game flow states (`bga-add-state`), actions and commands per turn step (`bga-add-action`, `bga-add-command`), free actions (`bga-add-free-action`), scoring + score sheet, options / stats (`bga-add-option-stat`), debug helpers and tests (`bga-debug-and-test`), zombie moves.
+Make a plan in `CLAUDE.md` (phases with `[ ]` / `[x]` status): components (skill `bga-add-game-items`), setup, game flow states (`bga-add-state`), actions and commands per turn step (`bga-add-action`, `bga-add-command`), free actions (`bga-add-free-action`), scoring + score sheet, options / stats (`bga-add-option-stat`), debug helpers and tests (`bga-debug-and-test`), zombie moves. End each phase with the `bga-code-reviewer` and `bga-rules-reviewer` subagents.

@@ -153,4 +153,5 @@ Non-trivial rules (what is legal, how much it gives) go into a database-free cla
 - [ ] `zombie()` makes a legal random choice with `bga_rand` (or skips optional steps).
 - [ ] Random / revealing → `canBeUndone() = false`.
 - [ ] Client branch in `PlayerPerformAction.ts`, cleanup in `addExit`.
-- [ ] `npm run build`, `sh tests/run.sh`; on Studio: do it, Undo, Restart, reload mid-step, zombie (quit a test player).
+- [ ] `npm run check`; on Studio: do it, Undo, Restart, reload mid-step, zombie (quit a test player).
+- [ ] Reviewed by the `bga-code-reviewer` subagent; blocking findings fixed.
