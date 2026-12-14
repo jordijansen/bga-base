@@ -338,12 +338,9 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
 }
 
 .mg-pile-deck {
-  width: 100% !important;
-  height: auto !important;
+  flex-shrink: 0;
 }
 .mg-pile-deck .mg-pile {
-  width: 100% !important;
-  height: 100% !important;
   filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5));
   transition: scale ease-in-out 100ms;
 }

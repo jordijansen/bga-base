@@ -316,43 +316,53 @@ class TooltipManager {
     }
 }
 
+/** Deck counter diameter in px (smaller on small piles). */
+const COUNTER_PX = 22;
 /**
  * Face-down decks as bga-cards `Deck` stocks, so every deck gets the built-in deck counter, thickness and shuffle
  * animation. Deck counts are always shown this way (never a custom badge / "(n)" label).
- * One manager for every kind of pile: a pile's top card is a fake card; its back is
- * `.mg-pile .bga-cards_card-side.back[data-kind="<kind>"]` (put the back sprite there, e.g. with Base.getBackgroundPosition).
- * The pile takes the width of its container; set the proportions with `aspectRatio`.
+ * The official bga-cards (`importEsmLib('bga-cards', '1.x')`) sizes a Deck and its cards from the manager's
+ * `cardWidth` / `cardHeight` in px, so there is one bga-cards manager per pile size and the deck is drawn at exactly
+ * that size: never stretch a deck with CSS width / height (the card sides would keep the manager's size).
+ * A pile's top card is a fake card; its back is `.mg-pile .bga-cards_card-side.back[data-kind="<kind>"]`
+ * (put the back sprite there, e.g. with Base.getBackgroundPosition).
  */
-class PileManager extends BgaCards.Manager {
+class PileManager {
     constructor(game) {
-        super({
+        this.game = game;
+        this.managers = {};
+        this.kinds = {};
+    }
+    manager(width, height) {
+        var _a;
+        const key = `${width}x${height}`;
+        return (_a = this.managers)[key] ?? (_a[key] = new BgaCards.Manager({
             type: 'mg-pile',
-            animationManager: game.animationManager,
-            // nominal size: the real size comes from the container (CSS, .mg-pile-deck)
-            cardWidth: 100,
-            cardHeight: 100,
+            animationManager: this.game.animationManager,
+            cardWidth: width,
+            cardHeight: height,
             getId: (card) => card.id,
             isCardVisible: () => false,
             setupBackDiv: (card, div) => div.dataset.kind = card.kind,
             fakeCardGenerator: (deckId) => ({ id: `${deckId}-top`, kind: this.kinds[deckId] }),
-        });
-        this.kinds = {};
+        }));
     }
     /**
-     * Turn `element` (empty, with an id, in the DOM) into a face-down deck of `count` cards of `kind`, with the
-     * bga-cards counter (hidden when empty). `aspectRatio` = width / height of one card (e.g. '179 / 116').
+     * Turn `element` (empty, with an id) into a face-down deck of `count` cards of `kind`, drawn at `width` x `height`
+     * px (the size of the slot it sits on), with the bga-cards counter (~22 px, hidden when empty).
      */
-    createDeck(element, kind, count, aspectRatio) {
+    createDeck(element, kind, count, width, height) {
+        const w = Math.round(width);
+        const h = Math.round(height);
         this.kinds[element.id] = kind;
         element.classList.add('mg-pile-deck'); // not `mg-pile`: that is the class bga-cards puts on the card elements
         element.dataset.kind = kind;
-        if (aspectRatio) {
-            element.style.aspectRatio = aspectRatio;
-        }
-        return new BgaCards.Deck(this, element, {
+        // counter diameter: bga-cards makes it `size` % of (width + height)
+        const counterPx = Math.min(COUNTER_PX, Math.min(w, h) * 0.45);
+        return new BgaCards.Deck(this.manager(w, h), element, {
             cardNumber: count,
             autoUpdateCardNumber: true,
-            counter: { show: true, position: 'center', extraClasses: 'round', hideWhenEmpty: true, size: 30 },
+            counter: { show: true, position: 'center', extraClasses: 'round', hideWhenEmpty: true, size: counterPx / (w + h) * 100 },
         });
     }
 }
