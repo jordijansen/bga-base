@@ -90,6 +90,10 @@ Code uses it to map a component to its sprite index (e.g. `typeArg - 1`, or `spr
 ```scss
 @use 'Base';
 
+.mg-card {
+  @include Base.component(); // shadow + hover, the default for every card / tile / token
+}
+
 .mg-card .bga-cards_card-side.front {
   background-image: url("img/mg-cards.webp");
   @for $i from 1 through 54 {

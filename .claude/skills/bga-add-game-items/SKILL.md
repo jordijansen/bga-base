@@ -232,7 +232,7 @@ Insert the HTML into `#<prefix>-game`, then create stocks: `LineStock` (rows), `
   .bga-cards_card-side {
     background-image: url("img/<prefix>-cards.jpg");
     border-radius: 8px;
-    @include Base.hover-effect();
+    @include Base.component(); // shadow + hover, the default for every component
   }
   @for $i from 1 through 20 {
     .bga-cards_card-side.front[data-type-arg="#{$i}"] {
