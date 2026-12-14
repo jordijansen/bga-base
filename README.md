@@ -25,7 +25,7 @@ With Claude Code: copy the repository and ask it to initialise the project (skil
    ```
 3. Fill in `gameinfos.jsonc` (publisher, BGG ids, players, colours) and the Project section of `CLAUDE.md`.
 4. `npm install --include=dev && composer install && npm run check` (build, type-check, PHPStan, PHP tests)
-5. Deploy to Studio: `npm run deploy` (first time: `node scripts/deploy.mjs --all --prune`, which also removes the Studio template files). IntelliJ users get the deployment mapping from `.idea/deployment.xml` (needs an IDE-level SFTP server named `bga`).
+5. Deploy to Studio: `npm run deploy` (first time: `node scripts/deploy.mjs --all --prune`, which also removes the Studio template files). IntelliJ users get the deployment mapping from `.idea/deployment.xml` (needs an IDE-level SFTP server named `bga`). Auto-upload is off in the base and turned on by the init after the rename: **don't open a fresh clone in IntelliJ with auto-upload on before the rename**, or it uploads into the base's Studio project.
 
 ## Deploy
 

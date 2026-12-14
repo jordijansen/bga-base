@@ -28,6 +28,16 @@ rm -f mygamejj.css
 grep -rnE 'mygamejj|MyGame|mg-|My Game' --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.claude . # must print nothing
 ```
 
+Then turn on IntelliJ auto-upload for the game (bga-base ships it off, so a fresh clone can't upload into the base's own Studio project `/mygamejj/`). Check the mapping now says `/<game>/`, then:
+
+```bash
+grep -q "deploy=\"/$NAME/\"" .idea/deployment.xml && sed -i '' \
+  's#<component name="PublishConfigData" serverName="bga"#<component name="PublishConfigData" autoUpload="Always" serverName="bga" autoUploadExternalChanges="true"#' \
+  .idea/deployment.xml && grep -c 'autoUpload="Always"' .idea/deployment.xml   # must print 1
+```
+
+Tell the user to reopen the project in IntelliJ (or reload it from disk), so the IDE picks up the new mapping and doesn't keep uploading to `/mygamejj/`.
+
 Don't change `jj-` (shared engine prefix), the `Bga\GameFramework` names or `.claude/` (the skills use `<game>` / `<Type>` / `<prefix>-` and stay generic).
 
 ## 3. Fill in the metadata
