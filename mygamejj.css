@@ -337,6 +337,21 @@ html.quality-low *, .mode_3d #game_play_area_background.quality-low * {
   margin: 5px;
 }
 
+.mg-pile-deck {
+  width: 100% !important;
+  height: auto !important;
+}
+.mg-pile-deck .mg-pile {
+  width: 100% !important;
+  height: 100% !important;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5));
+  transition: scale ease-in-out 100ms;
+}
+.mg-pile-deck .mg-pile:hover {
+  scale: 1.05;
+  z-index: 1;
+}
+
 .mg-tooltip {
   max-width: 300px;
 }

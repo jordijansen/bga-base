@@ -331,6 +331,19 @@ html, .mode_3d #game_play_area_background {
   }
 }
 
+// face-down decks (PileManager): a bga-cards Deck that fills its container; its card fills the deck.
+// Back art per kind: `.mg-pile .bga-cards_card-side.back[data-kind="..."] { background-image: ...; }` in the game's SCSS.
+.mg-pile-deck {
+  width: 100% !important;
+  height: auto !important;
+
+  .mg-pile {
+    width: 100% !important;
+    height: 100% !important;
+    @include component();
+  }
+}
+
 .mg-tooltip {
   max-width: 300px;
 

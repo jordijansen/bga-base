@@ -221,7 +221,7 @@ Create it in `Game.setup()` after the animation manager. Never change the elemen
 
 ### 2. Stocks in a UI class (`src/ts/UI/Market.ts`)
 
-Insert the HTML into `#<prefix>-game`, then create stocks: `LineStock` (rows), `SlotStock` (fixed slots, `slotsIds`, `mapCardToSlot: card => card.locationArg`), `HandStock`, `Deck` (`cardNumber` + `counter`), `VoidStock` (a place items fly to / from and disappear). Fill them from gamedatas; the notification handlers use the same "place by location" function.
+Insert the HTML into `#<prefix>-game`, then create stocks: `LineStock` (rows), `SlotStock` (fixed slots, `slotsIds`, `mapCardToSlot: card => card.locationArg`), `HandStock`, `Deck` (`cardNumber` + `counter`; for face-down piles use `game.pileManager.createDeck(element, kind, count, aspectRatio)`), `VoidStock` (a place items fly to / from and disappear). Fill them from gamedatas; the notification handlers use the same "place by location" function.
 
 ### 3. SCSS (`src/scss/_Cards.scss`, `@use 'Cards';` in `Game.scss`)
 
